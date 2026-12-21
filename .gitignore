@@ -1,0 +1,10 @@
+/.idea/
+
+/.dev/
+
+/.gradle/
+build/
+/local.properties
+*.apk
+/.kotlin/
+/app/debug.keystore
