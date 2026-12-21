@@ -1,0 +1,136 @@
+{
+ "trend_tags": [
+  {
+   "tag": "tag85",
+   "translated_name": null,
+   "illust": {
+    "id": 183176195,
+    "title": "Title 13",
+    "type": "illust",
+    "image_urls": {
+     "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/12/16/19/56/54/183176195_p0_square1200.jpg",
+     "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/16/19/56/54/183176195_p0_master1200.jpg",
+     "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/12/16/19/56/54/183176195_p0_master1200.jpg"
+    },
+    "caption": "",
+    "restrict": 0,
+    "user": {
+     "id": 716805449,
+     "name": "Artist 7",
+     "account": "artist_8",
+     "profile_image_urls": {
+      "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+     },
+     "is_followed": false,
+     "is_accept_request": false
+    },
+    "tags": [
+     {
+      "name": "tag86",
+      "translated_name": null
+     },
+     {
+      "name": "tag87",
+      "translated_name": null
+     },
+     {
+      "name": "tag88",
+      "translated_name": null
+     },
+     {
+      "name": "tag85",
+      "translated_name": null
+     }
+    ],
+    "tools": [],
+    "create_date": "2026-12-16T19:56:54+09:00",
+    "page_count": 1,
+    "width": 2480,
+    "height": 3496,
+    "sanity_level": 2,
+    "x_restrict": 0,
+    "series": null,
+    "meta_single_page": {
+     "original_image_url": "https://i.pximg.net/img-original/img/2026/12/16/19/56/54/183176195_p0.jpg"
+    },
+    "meta_pages": [],
+    "total_view": 2616,
+    "total_bookmarks": 355,
+    "is_bookmarked": false,
+    "visible": true,
+    "is_muted": false,
+    "is_tag_full_lock": false,
+    "seasonal_effect_animation_urls": null,
+    "event_banners": null,
+    "illust_ai_type": 1,
+    "illust_book_style": 0
+   }
+  },
+  {
+   "tag": "tag89",
+   "translated_name": "translation 90",
+   "illust": {
+    "id": 182993250,
+    "title": "Title 14",
+    "type": "illust",
+    "image_urls": {
+     "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/12/16/00/00/24/182993250_p0_square1200.jpg",
+     "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/16/00/00/24/182993250_p0_master1200.jpg",
+     "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/12/16/00/00/24/182993250_p0_master1200.jpg"
+    },
+    "caption": "",
+    "restrict": 0,
+    "user": {
+     "id": 171689402,
+     "name": "Artist 9",
+     "account": "artist_10",
+     "profile_image_urls": {
+      "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+     },
+     "is_followed": false,
+     "is_accept_request": false
+    },
+    "tags": [
+     {
+      "name": "tag91",
+      "translated_name": "translation 92"
+     },
+     {
+      "name": "tag89",
+      "translated_name": "translation 90"
+     },
+     {
+      "name": "tag93",
+      "translated_name": null
+     },
+     {
+      "name": "tag94",
+      "translated_name": "translation 95"
+     }
+    ],
+    "tools": [],
+    "create_date": "2026-12-16T00:00:24+09:00",
+    "page_count": 1,
+    "width": 1000,
+    "height": 732,
+    "sanity_level": 2,
+    "x_restrict": 0,
+    "series": null,
+    "meta_single_page": {
+     "original_image_url": "https://i.pximg.net/img-original/img/2026/12/16/00/00/24/182993250_p0.jpg"
+    },
+    "meta_pages": [],
+    "total_view": 19585,
+    "total_bookmarks": 3332,
+    "is_bookmarked": false,
+    "visible": true,
+    "is_muted": false,
+    "is_tag_full_lock": false,
+    "seasonal_effect_animation_urls": null,
+    "event_banners": null,
+    "illust_ai_type": 1,
+    "illust_book_style": 0
+   }
+  }
+ ]
+}

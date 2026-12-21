@@ -1,0 +1,67 @@
+{
+ "illust": {
+  "id": 1000,
+  "title": "Detail work",
+  "type": "manga",
+  "image_urls": {
+   "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/01/01/00/00/00/1000_p0_square1200.jpg",
+   "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/01/01/00/00/00/1000_p0_master1200.jpg",
+   "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/01/01/00/00/00/1000_p0_master1200.jpg"
+  },
+  "caption": "Detail caption",
+  "restrict": 0,
+  "user": {
+   "id": 2000,
+   "name": "Artist D",
+   "account": "artist_d",
+   "profile_image_urls": {
+    "medium": "https://i.pximg.net/user-profile/img/2026/01/01/00/00/00/2000_170.jpg"
+   },
+   "is_followed": true,
+   "is_accept_request": false
+  },
+  "tags": [
+   {
+    "name": "Tag D",
+    "translated_name": null
+   }
+  ],
+  "tools": [],
+  "create_date": "2026-01-01T00:00:00+09:00",
+  "page_count": 2,
+  "width": 1200,
+  "height": 1600,
+  "sanity_level": 2,
+  "x_restrict": 0,
+  "series": null,
+  "meta_single_page": {},
+  "meta_pages": [
+   {
+    "image_urls": {
+     "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/01/01/00/00/00/1000_p0_square1200.jpg",
+     "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/01/01/00/00/00/1000_p0_master1200.jpg",
+     "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/01/01/00/00/00/1000_p0_master1200.jpg",
+     "original": "https://i.pximg.net/img-original/img/2026/01/01/00/00/00/1000_p0.png"
+    }
+   },
+   {
+    "image_urls": {
+     "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/01/01/00/00/00/1000_p1_square1200.jpg",
+     "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/01/01/00/00/00/1000_p1_master1200.jpg",
+     "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/01/01/00/00/00/1000_p1_master1200.jpg",
+     "original": "https://i.pximg.net/img-original/img/2026/01/01/00/00/00/1000_p1.png"
+    }
+   }
+  ],
+  "total_view": 100,
+  "total_bookmarks": 12,
+  "is_bookmarked": true,
+  "visible": true,
+  "is_muted": false,
+  "total_comments": 3,
+  "comment_access_control": 0,
+  "illust_ai_type": 1,
+  "illust_book_style": 0,
+  "request": null
+ }
+}

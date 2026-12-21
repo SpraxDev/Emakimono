@@ -1,0 +1,409 @@
+{
+ "illusts": [
+  {
+   "id": 141971310,
+   "title": "Work 1",
+   "type": "illust",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/03/06/17/47/28/141971310_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/03/06/17/47/28/141971310_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/03/06/17/47/28/141971310_p0_master1200.jpg"
+   },
+   "caption": "",
+   "restrict": 0,
+   "user": {
+    "id": 121203012,
+    "name": "Artist A",
+    "account": "artist_a",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2026/03/27/00/24/08/28683763_1677b3f1350237a83bbc7fae6ebc2938_170.png"
+    },
+    "is_followed": false,
+    "is_accept_request": false
+   },
+   "tags": [
+    {
+     "name": "ZenlessZoneZero",
+     "translated_name": null
+    },
+    {
+     "name": "zzzero",
+     "translated_name": null
+    },
+    {
+     "name": "ゼンゼロ",
+     "translated_name": null
+    },
+    {
+     "name": "ゼンレスゾーンゼロ",
+     "translated_name": "Zenless Zone Zero"
+    },
+    {
+     "name": "Sunna",
+     "translated_name": null
+    },
+    {
+     "name": "千夏",
+     "translated_name": null
+    }
+   ],
+   "tools": [],
+   "create_date": "2026-03-06T17:47:28+09:00",
+   "page_count": 1,
+   "width": 2500,
+   "height": 3500,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": null,
+   "meta_single_page": {
+    "original_image_url": "https://i.pximg.net/img-original/img/2026/03/06/17/47/28/141971310_p0.png"
+   },
+   "meta_pages": [],
+   "total_view": 1994,
+   "total_bookmarks": 473,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": false,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null
+  },
+  {
+   "id": 134901485,
+   "title": "Work 2",
+   "type": "illust",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2025/09/09/19/18/09/134901485_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2025/09/09/19/18/09/134901485_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2025/09/09/19/18/09/134901485_p0_master1200.jpg"
+   },
+   "caption": "",
+   "restrict": 0,
+   "user": {
+    "id": 89218870,
+    "name": "Artist B",
+    "account": "artist_b",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2023/01/27/22/28/57/23942517_2e95b12641a30d63dd386a5bb42ac428_170.jpg"
+    },
+    "is_followed": false,
+    "is_accept_request": false
+   },
+   "tags": [
+    {
+     "name": "ソビエツキー・ソユーズ(アズールレーン)",
+     "translated_name": "Sovetsky Soyuz (Azur Lane)"
+    },
+    {
+     "name": "女の子",
+     "translated_name": "Girl"
+    },
+    {
+     "name": "巨乳",
+     "translated_name": "large breasts"
+    },
+    {
+     "name": "魅惑の谷間",
+     "translated_name": "cleavage"
+    },
+    {
+     "name": "アズールレーン",
+     "translated_name": "Azur Lane"
+    },
+    {
+     "name": "極上の乳",
+     "translated_name": "first-rate breasts"
+    },
+    {
+     "name": "爆乳",
+     "translated_name": "huge breasts"
+    },
+    {
+     "name": "ワイヤード・イントゥロゲイト",
+     "translated_name": null
+    },
+    {
+     "name": "ボディストッキング",
+     "translated_name": "bodystocking"
+    },
+    {
+     "name": "アズールレーン30000users入り",
+     "translated_name": "Azur Lane 30000+ bookmarks"
+    }
+   ],
+   "tools": [],
+   "create_date": "2025-09-09T19:18:09+09:00",
+   "page_count": 1,
+   "width": 2480,
+   "height": 3508,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": null,
+   "meta_single_page": {
+    "original_image_url": "https://i.pximg.net/img-original/img/2025/09/09/19/18/09/134901485_p0.jpg"
+   },
+   "meta_pages": [],
+   "total_view": 352808,
+   "total_bookmarks": 39359,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": false,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null,
+   "restriction_attributes": [
+    "restricted_mode"
+   ]
+  },
+  {
+   "id": 141977006,
+   "title": "Work 3",
+   "type": "illust",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/03/06/20/15/51/141977006_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/03/06/20/15/51/141977006_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/03/06/20/15/51/141977006_p0_master1200.jpg"
+   },
+   "caption": "Caption 3",
+   "restrict": 0,
+   "user": {
+    "id": 104506460,
+    "name": "Artist C",
+    "account": "artist_c",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2024/10/10/19/45/24/26462850_641c1a84106a78141e714a92c9414605_170.jpg"
+    },
+    "is_followed": false,
+    "is_accept_request": true
+   },
+   "tags": [
+    {
+     "name": "FGO",
+     "translated_name": "Fate/Grand Order"
+    },
+    {
+     "name": "Fate/GrandOrder",
+     "translated_name": "Fate/Grand Order"
+    },
+    {
+     "name": "岸波白野",
+     "translated_name": "Hakuno Kishinami"
+    },
+    {
+     "name": "ザビ子",
+     "translated_name": "Zabiko"
+    },
+    {
+     "name": "ザビ男",
+     "translated_name": null
+    },
+    {
+     "name": "ぐだ男",
+     "translated_name": "Gudao"
+    },
+    {
+     "name": "ぐだ子",
+     "translated_name": "Gudako"
+    },
+    {
+     "name": "マシュ・キリエライト",
+     "translated_name": "Mashu Kyrielight"
+    },
+    {
+     "name": "カドック・ゼムルプス",
+     "translated_name": "Kadoc Zemlupus"
+    },
+    {
+     "name": "サイン・オブ・スプリング",
+     "translated_name": null
+    }
+   ],
+   "tools": [],
+   "create_date": "2026-03-06T20:15:51+09:00",
+   "page_count": 2,
+   "width": 2150,
+   "height": 3035,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": null,
+   "meta_single_page": {},
+   "meta_pages": [
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/03/06/20/15/51/141977006_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/03/06/20/15/51/141977006_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/03/06/20/15/51/141977006_p0_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/03/06/20/15/51/141977006_p0.png"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/03/06/20/15/51/141977006_p1_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/03/06/20/15/51/141977006_p1_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/03/06/20/15/51/141977006_p1_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/03/06/20/15/51/141977006_p1.png"
+     }
+    }
+   ],
+   "total_view": 195391,
+   "total_bookmarks": 5908,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": false,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null
+  },
+  {
+   "id": 1,
+   "title": null
+  }
+ ],
+ "ranking_illusts": [
+  {
+   "id": 153377584,
+   "title": "Work 4",
+   "type": "illust",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/12/18/14/33/28/153377584_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/18/14/33/28/153377584_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/12/18/14/33/28/153377584_p0_master1200.jpg"
+   },
+   "caption": "Caption 4",
+   "restrict": 0,
+   "user": {
+    "id": 743604,
+    "name": "Artist D",
+    "account": "artist_d",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2017/05/26/02/31/04/12607587_d328ebf71ea7803a8dee1bd12fec7281_170.jpg"
+    },
+    "is_followed": false,
+    "is_accept_request": false
+   },
+   "tags": [
+    {
+     "name": "幼児化",
+     "translated_name": "aged down"
+    },
+    {
+     "name": "お知らせ",
+     "translated_name": "notification"
+    }
+   ],
+   "tools": [],
+   "create_date": "2026-12-18T14:33:28+09:00",
+   "page_count": 1,
+   "width": 1118,
+   "height": 1047,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": null,
+   "meta_single_page": {
+    "original_image_url": "https://i.pximg.net/img-original/img/2026/12/18/14/33/28/153377584_p0.jpg"
+   },
+   "meta_pages": [],
+   "total_view": 51440,
+   "total_bookmarks": 3148,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": true,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null
+  },
+  {
+   "id": 153369636,
+   "title": "Work 5",
+   "type": "illust",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/12/18/07/30/15/153369636_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/12/18/07/30/15/153369636_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/12/18/07/30/15/153369636_p0_master1200.jpg"
+   },
+   "caption": "Caption 5",
+   "restrict": 0,
+   "user": {
+    "id": 33333,
+    "name": "Artist E",
+    "account": "artist_e",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2013/06/12/00/22/23/6360780_71641d1f5f7ec7c73f9ce6ed1b6443cf_170.jpg"
+    },
+    "is_followed": false,
+    "is_accept_request": true
+   },
+   "tags": [
+    {
+     "name": "創作",
+     "translated_name": "creation"
+    },
+    {
+     "name": "芋掘り",
+     "translated_name": "digging for potatoes"
+    },
+    {
+     "name": "オーバーオール",
+     "translated_name": "overalls"
+    },
+    {
+     "name": "食べ物1000users入り",
+     "translated_name": null
+    },
+    {
+     "name": "オリジナル1000users入り",
+     "translated_name": "original 1000+ bookmarks"
+    },
+    {
+     "name": "行列",
+     "translated_name": null
+    },
+    {
+     "name": "サツマイモ",
+     "translated_name": "sweet potato"
+    },
+    {
+     "name": "プロの犯行",
+     "translated_name": null
+    }
+   ],
+   "tools": [],
+   "create_date": "2026-12-18T07:30:15+09:00",
+   "page_count": 1,
+   "width": 1145,
+   "height": 1616,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": null,
+   "meta_single_page": {
+    "original_image_url": "https://i.pximg.net/img-original/img/2026/12/18/07/30/15/153369636_p0.jpg"
+   },
+   "meta_pages": [],
+   "total_view": 18724,
+   "total_bookmarks": 2288,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": false,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null
+  }
+ ],
+ "contest_exists": false,
+ "next_url": "https://app-api.pixiv.net/v1/illust/recommended?filter=for_android&include_ranking_illusts=false&viewed%5B0%5D=1&offset=30"
+}

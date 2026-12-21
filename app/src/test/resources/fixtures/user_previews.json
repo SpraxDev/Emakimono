@@ -1,0 +1,598 @@
+{
+ "user_previews": [
+  {
+   "user": {
+    "id": 60471827,
+    "name": "Artist 1",
+    "account": "artist_2",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+    },
+    "is_followed": false,
+    "is_accept_request": false
+   },
+   "illusts": [
+    {
+     "id": 163794574,
+     "title": "Title 1",
+     "type": "illust",
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/07/00/09/11/163794574_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/07/00/09/11/163794574_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/07/00/09/11/163794574_p0_master1200.jpg"
+     },
+     "caption": "Invented text.",
+     "restrict": 0,
+     "user": {
+      "id": 60471827,
+      "name": "Artist 1",
+      "account": "artist_2",
+      "profile_image_urls": {
+       "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+     },
+     "tags": [
+      {
+       "name": "tag1",
+       "translated_name": "translation 2"
+      },
+      {
+       "name": "tag3",
+       "translated_name": "translation 4"
+      },
+      {
+       "name": "tag5",
+       "translated_name": "translation 6"
+      },
+      {
+       "name": "tag7",
+       "translated_name": null
+      },
+      {
+       "name": "tag8",
+       "translated_name": null
+      },
+      {
+       "name": "tag9",
+       "translated_name": "translation 10"
+      },
+      {
+       "name": "tag11",
+       "translated_name": "translation 12"
+      },
+      {
+       "name": "tag13",
+       "translated_name": null
+      },
+      {
+       "name": "tag14",
+       "translated_name": "translation 15"
+      },
+      {
+       "name": "tag16",
+       "translated_name": "translation 17"
+      }
+     ],
+     "tools": [
+      "SAI",
+      "Photoshop"
+     ],
+     "create_date": "2026-10-07T00:02:49+09:00",
+     "page_count": 1,
+     "width": 4000,
+     "height": 2333,
+     "sanity_level": 2,
+     "x_restrict": 0,
+     "series": null,
+     "meta_single_page": {
+      "original_image_url": "https://i.pximg.net/img-original/img/2026/10/07/00/09/11/163794574_p0.jpg"
+     },
+     "meta_pages": [],
+     "total_view": 66730,
+     "total_bookmarks": 10873,
+     "is_bookmarked": false,
+     "visible": true,
+     "is_muted": false,
+     "is_tag_full_lock": false,
+     "seasonal_effect_animation_urls": null,
+     "event_banners": null,
+     "illust_ai_type": 1,
+     "illust_book_style": 0,
+     "request": null
+    },
+    {
+     "id": 161040186,
+     "title": "Title 2",
+     "type": "illust",
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/27/00/43/35/161040186_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/27/00/43/35/161040186_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/27/00/43/35/161040186_p0_master1200.jpg"
+     },
+     "caption": "Invented text.",
+     "restrict": 0,
+     "user": {
+      "id": 60471827,
+      "name": "Artist 1",
+      "account": "artist_2",
+      "profile_image_urls": {
+       "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+     },
+     "tags": [
+      {
+       "name": "tag1",
+       "translated_name": "translation 2"
+      },
+      {
+       "name": "tag18",
+       "translated_name": null
+      },
+      {
+       "name": "tag19",
+       "translated_name": "translation 20"
+      },
+      {
+       "name": "tag21",
+       "translated_name": null
+      },
+      {
+       "name": "tag22",
+       "translated_name": "translation 23"
+      },
+      {
+       "name": "tag24",
+       "translated_name": "translation 25"
+      },
+      {
+       "name": "tag26",
+       "translated_name": "translation 27"
+      },
+      {
+       "name": "tag28",
+       "translated_name": "translation 29"
+      },
+      {
+       "name": "tag30",
+       "translated_name": "translation 31"
+      }
+     ],
+     "tools": [
+      "SAI",
+      "Photoshop"
+     ],
+     "create_date": "2026-09-27T00:19:23+09:00",
+     "page_count": 1,
+     "width": 2500,
+     "height": 1429,
+     "sanity_level": 2,
+     "x_restrict": 0,
+     "series": null,
+     "meta_single_page": {
+      "original_image_url": "https://i.pximg.net/img-original/img/2026/09/27/00/43/35/161040186_p0.jpg"
+     },
+     "meta_pages": [],
+     "total_view": 79274,
+     "total_bookmarks": 8981,
+     "is_bookmarked": false,
+     "visible": true,
+     "is_muted": false,
+     "is_tag_full_lock": false,
+     "seasonal_effect_animation_urls": null,
+     "event_banners": null,
+     "illust_ai_type": 1,
+     "illust_book_style": 0,
+     "request": null
+    },
+    {
+     "id": 153613410,
+     "title": "Title 3",
+     "type": "illust",
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/08/31/00/53/35/153613410_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/08/31/00/53/35/153613410_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/08/31/00/53/35/153613410_p0_master1200.jpg"
+     },
+     "caption": "Invented text.",
+     "restrict": 0,
+     "user": {
+      "id": 60471827,
+      "name": "Artist 1",
+      "account": "artist_2",
+      "profile_image_urls": {
+       "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+     },
+     "tags": [
+      {
+       "name": "tag1",
+       "translated_name": "translation 2"
+      },
+      {
+       "name": "tag18",
+       "translated_name": null
+      },
+      {
+       "name": "tag19",
+       "translated_name": "translation 20"
+      },
+      {
+       "name": "tag21",
+       "translated_name": null
+      },
+      {
+       "name": "tag32",
+       "translated_name": null
+      },
+      {
+       "name": "tag24",
+       "translated_name": "translation 25"
+      }
+     ],
+     "tools": [
+      "SAI",
+      "Photoshop"
+     ],
+     "create_date": "2026-08-31T00:08:47+09:00",
+     "page_count": 1,
+     "width": 4000,
+     "height": 2333,
+     "sanity_level": 2,
+     "x_restrict": 0,
+     "series": null,
+     "meta_single_page": {
+      "original_image_url": "https://i.pximg.net/img-original/img/2026/08/31/00/53/35/153613410_p0.png"
+     },
+     "meta_pages": [],
+     "total_view": 58358,
+     "total_bookmarks": 10733,
+     "is_bookmarked": false,
+     "visible": true,
+     "is_muted": false,
+     "is_tag_full_lock": false,
+     "seasonal_effect_animation_urls": null,
+     "event_banners": null,
+     "illust_ai_type": 1,
+     "illust_book_style": 0,
+     "request": null
+    }
+   ],
+   "novels": [],
+   "is_muted": false
+  },
+  {
+   "user": {
+    "id": 71699946,
+    "name": "Artist 3",
+    "account": "artist_4",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+    },
+    "is_followed": false,
+    "is_accept_request": false
+   },
+   "illusts": [
+    {
+     "id": 136012708,
+     "title": "Title 4",
+     "type": "illust",
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/28/20/05/11/136012708_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/28/20/05/11/136012708_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/28/20/05/11/136012708_p0_master1200.jpg"
+     },
+     "caption": "Invented text.",
+     "restrict": 0,
+     "user": {
+      "id": 71699946,
+      "name": "Artist 3",
+      "account": "artist_4",
+      "profile_image_urls": {
+       "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+     },
+     "tags": [
+      {
+       "name": "tag33",
+       "translated_name": null
+      },
+      {
+       "name": "tag34",
+       "translated_name": "translation 35"
+      },
+      {
+       "name": "tag36",
+       "translated_name": "translation 37"
+      },
+      {
+       "name": "tag38",
+       "translated_name": "translation 39"
+      },
+      {
+       "name": "tag40",
+       "translated_name": "translation 41"
+      },
+      {
+       "name": "tag42",
+       "translated_name": "translation 43"
+      },
+      {
+       "name": "tag44",
+       "translated_name": null
+      },
+      {
+       "name": "tag45",
+       "translated_name": "translation 46"
+      },
+      {
+       "name": "tag47",
+       "translated_name": null
+      },
+      {
+       "name": "tag48",
+       "translated_name": null
+      }
+     ],
+     "tools": [],
+     "create_date": "2026-06-28T20:05:11+09:00",
+     "page_count": 2,
+     "width": 942,
+     "height": 1333,
+     "sanity_level": 6,
+     "x_restrict": 1,
+     "series": null,
+     "meta_single_page": {},
+     "meta_pages": [
+      {
+       "image_urls": {
+        "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/28/20/05/11/136012708_p0_square1200.jpg",
+        "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/28/20/05/11/136012708_p0_master1200.jpg",
+        "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/28/20/05/11/136012708_p0_master1200.jpg",
+        "original": "https://i.pximg.net/img-original/img/2026/06/28/20/05/11/136012708_p0.jpg"
+       }
+      },
+      {
+       "image_urls": {
+        "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/28/20/05/11/136012708_p1_square1200.jpg",
+        "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/28/20/05/11/136012708_p1_master1200.jpg",
+        "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/28/20/05/11/136012708_p1_master1200.jpg",
+        "original": "https://i.pximg.net/img-original/img/2026/06/28/20/05/11/136012708_p1.jpg"
+       }
+      }
+     ],
+     "total_view": 158288,
+     "total_bookmarks": 13856,
+     "is_bookmarked": false,
+     "visible": true,
+     "is_muted": false,
+     "is_tag_full_lock": false,
+     "seasonal_effect_animation_urls": null,
+     "event_banners": null,
+     "illust_ai_type": 1,
+     "illust_book_style": 0,
+     "request": null,
+     "restriction_attributes": [
+      "restricted_mode"
+     ]
+    },
+    {
+     "id": 133097929,
+     "title": "Title 5",
+     "type": "illust",
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/18/20/45/53/133097929_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/18/20/45/53/133097929_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/18/20/45/53/133097929_p0_master1200.jpg"
+     },
+     "caption": "Invented text.",
+     "restrict": 0,
+     "user": {
+      "id": 71699946,
+      "name": "Artist 3",
+      "account": "artist_4",
+      "profile_image_urls": {
+       "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+     },
+     "tags": [
+      {
+       "name": "tag33",
+       "translated_name": null
+      },
+      {
+       "name": "tag49",
+       "translated_name": "translation 50"
+      },
+      {
+       "name": "tag51",
+       "translated_name": "translation 52"
+      },
+      {
+       "name": "tag53",
+       "translated_name": "translation 54"
+      },
+      {
+       "name": "tag36",
+       "translated_name": "translation 37"
+      },
+      {
+       "name": "tag55",
+       "translated_name": "translation 56"
+      },
+      {
+       "name": "tag57",
+       "translated_name": "translation 58"
+      },
+      {
+       "name": "tag59",
+       "translated_name": "translation 60"
+      },
+      {
+       "name": "tag61",
+       "translated_name": null
+      }
+     ],
+     "tools": [],
+     "create_date": "2026-06-18T19:18:37+09:00",
+     "page_count": 2,
+     "width": 1033,
+     "height": 1333,
+     "sanity_level": 6,
+     "x_restrict": 1,
+     "series": null,
+     "meta_single_page": {},
+     "meta_pages": [
+      {
+       "image_urls": {
+        "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/18/20/45/53/133097929_p0_square1200.jpg",
+        "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/18/20/45/53/133097929_p0_master1200.jpg",
+        "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/18/20/45/53/133097929_p0_master1200.jpg",
+        "original": "https://i.pximg.net/img-original/img/2026/06/18/20/45/53/133097929_p0.jpg"
+       }
+      },
+      {
+       "image_urls": {
+        "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/18/20/45/53/133097929_p1_square1200.jpg",
+        "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/18/20/45/53/133097929_p1_master1200.jpg",
+        "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/18/20/45/53/133097929_p1_master1200.jpg",
+        "original": "https://i.pximg.net/img-original/img/2026/06/18/20/45/53/133097929_p1.jpg"
+       }
+      }
+     ],
+     "total_view": 152424,
+     "total_bookmarks": 13418,
+     "is_bookmarked": false,
+     "visible": true,
+     "is_muted": false,
+     "is_tag_full_lock": false,
+     "seasonal_effect_animation_urls": null,
+     "event_banners": null,
+     "illust_ai_type": 1,
+     "illust_book_style": 0,
+     "request": null,
+     "restriction_attributes": [
+      "restricted_mode"
+     ]
+    },
+    {
+     "id": 130635525,
+     "title": "Title 6",
+     "type": "illust",
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/11/12/41/29/130635525_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/11/12/41/29/130635525_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/11/12/41/29/130635525_p0_master1200.jpg"
+     },
+     "caption": "Invented text.",
+     "restrict": 0,
+     "user": {
+      "id": 71699946,
+      "name": "Artist 3",
+      "account": "artist_4",
+      "profile_image_urls": {
+       "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+      },
+      "is_followed": false,
+      "is_accept_request": false
+     },
+     "tags": [
+      {
+       "name": "tag33",
+       "translated_name": null
+      },
+      {
+       "name": "tag62",
+       "translated_name": "translation 63"
+      },
+      {
+       "name": "tag42",
+       "translated_name": "translation 43"
+      },
+      {
+       "name": "tag64",
+       "translated_name": "translation 65"
+      },
+      {
+       "name": "tag44",
+       "translated_name": null
+      },
+      {
+       "name": "tag66",
+       "translated_name": "translation 67"
+      },
+      {
+       "name": "tag68",
+       "translated_name": "translation 69"
+      },
+      {
+       "name": "tag70",
+       "translated_name": "translation 71"
+      },
+      {
+       "name": "tag72",
+       "translated_name": "translation 73"
+      },
+      {
+       "name": "tag36",
+       "translated_name": "translation 37"
+      }
+     ],
+     "tools": [],
+     "create_date": "2026-06-09T20:00:11+09:00",
+     "page_count": 2,
+     "width": 1063,
+     "height": 1367,
+     "sanity_level": 6,
+     "x_restrict": 1,
+     "series": null,
+     "meta_single_page": {},
+     "meta_pages": [
+      {
+       "image_urls": {
+        "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/11/12/41/29/130635525_p0_square1200.jpg",
+        "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/11/12/41/29/130635525_p0_master1200.jpg",
+        "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/11/12/41/29/130635525_p0_master1200.jpg",
+        "original": "https://i.pximg.net/img-original/img/2026/06/11/12/41/29/130635525_p0.jpg"
+       }
+      },
+      {
+       "image_urls": {
+        "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/06/11/12/41/29/130635525_p1_square1200.jpg",
+        "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/06/11/12/41/29/130635525_p1_master1200.jpg",
+        "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/06/11/12/41/29/130635525_p1_master1200.jpg",
+        "original": "https://i.pximg.net/img-original/img/2026/06/11/12/41/29/130635525_p1.jpg"
+       }
+      }
+     ],
+     "total_view": 124599,
+     "total_bookmarks": 10777,
+     "is_bookmarked": false,
+     "visible": true,
+     "is_muted": false,
+     "is_tag_full_lock": false,
+     "seasonal_effect_animation_urls": null,
+     "event_banners": null,
+     "illust_ai_type": 1,
+     "illust_book_style": 0,
+     "request": null,
+     "restriction_attributes": [
+      "restricted_mode"
+     ]
+    }
+   ],
+   "novels": [],
+   "is_muted": false
+  }
+ ],
+ "next_url": "https://app-api.pixiv.net/v1/user/recommended?filter=for_android&offset=30"
+}

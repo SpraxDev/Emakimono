@@ -1,0 +1,320 @@
+{
+ "illust_series_detail": {
+  "id": 12476425,
+  "title": "Title 7",
+  "caption": "Invented text.",
+  "cover_image_urls": {
+   "medium": "https://i.pximg.net/c/782x410_80_a2_g5/illust-series-cover-original/img/2026/08/21/14/42/57/sT7hS1UkZkVlXcOl1trm7CmDi6ot5q5E.png"
+  },
+  "series_work_count": 6,
+  "create_date": "2026-08-21T14:38:43+09:00",
+  "width": 1200,
+  "height": 630,
+  "user": {
+   "id": 4011,
+   "name": "Artist 5",
+   "account": "artist_6",
+   "profile_image_urls": {
+    "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+   },
+   "is_followed": true,
+   "is_accept_request": false
+  },
+  "watchlist_added": false
+ },
+ "illust_series_context": {
+  "content_order": 4,
+  "prev": {
+   "id": 156684156,
+   "title": "Title 12",
+   "type": "manga",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p0_master1200.jpg"
+   },
+   "caption": "Invented text.",
+   "restrict": 0,
+   "user": {
+    "id": 4011,
+    "name": "Artist 5",
+    "account": "artist_6",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+    },
+    "is_followed": true,
+    "is_accept_request": false
+   },
+   "tags": [
+    {
+     "name": "tag74",
+     "translated_name": "translation 75"
+    },
+    {
+     "name": "tag82",
+     "translated_name": "translation 83"
+    },
+    {
+     "name": "tag76",
+     "translated_name": null
+    },
+    {
+     "name": "tag77",
+     "translated_name": null
+    },
+    {
+     "name": "tag78",
+     "translated_name": "translation 79"
+    },
+    {
+     "name": "tag80",
+     "translated_name": "translation 81"
+    },
+    {
+     "name": "tag84",
+     "translated_name": null
+    }
+   ],
+   "tools": [],
+   "create_date": "2026-09-11T09:33:15+09:00",
+   "page_count": 10,
+   "width": 1200,
+   "height": 1200,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": {
+    "id": 12476425,
+    "title": "Title 7"
+   },
+   "meta_single_page": {},
+   "meta_pages": [
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p0_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p0.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p1_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p1_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p1_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p1.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p2_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p2_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p2_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p2.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p3_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p3_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p3_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p3.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p4_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p4_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p4_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p4.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p5_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p5_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p5_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p5.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p6_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p6_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p6_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p6.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p7_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p7_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p7_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p7.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p8_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p8_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p8_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p8.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/09/16/10/06/52/156684156_p9_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/09/16/10/06/52/156684156_p9_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/09/16/10/06/52/156684156_p9_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/09/16/10/06/52/156684156_p9.jpg"
+     }
+    }
+   ],
+   "total_view": 71152,
+   "total_bookmarks": 835,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": false,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "total_comments": 1,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null
+  },
+  "next": {
+   "id": 169634184,
+   "title": "Title 10",
+   "type": "manga",
+   "image_urls": {
+    "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0_square1200.jpg",
+    "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0_master1200.jpg",
+    "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0_master1200.jpg"
+   },
+   "caption": "Invented text.",
+   "restrict": 0,
+   "user": {
+    "id": 4011,
+    "name": "Artist 5",
+    "account": "artist_6",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+    },
+    "is_followed": true,
+    "is_accept_request": false
+   },
+   "tags": [
+    {
+     "name": "tag74",
+     "translated_name": "translation 75"
+    },
+    {
+     "name": "tag76",
+     "translated_name": null
+    },
+    {
+     "name": "tag77",
+     "translated_name": null
+    },
+    {
+     "name": "tag78",
+     "translated_name": "translation 79"
+    },
+    {
+     "name": "tag80",
+     "translated_name": "translation 81"
+    }
+   ],
+   "tools": [],
+   "create_date": "2026-10-28T15:00:20+09:00",
+   "page_count": 8,
+   "width": 1200,
+   "height": 1200,
+   "sanity_level": 2,
+   "x_restrict": 0,
+   "series": {
+    "id": 12476425,
+    "title": "Title 7"
+   },
+   "meta_single_page": {},
+   "meta_pages": [
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p0.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p1_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p1_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p1_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p1.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p2_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p2_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p2_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p2.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p3_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p3_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p3_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p3.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p4_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p4_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p4_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p4.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p5_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p5_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p5_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p5.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p6_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p6_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p6_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p6.jpg"
+     }
+    },
+    {
+     "image_urls": {
+      "square_medium": "https://i.pximg.net/c/360x360_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p7_square1200.jpg",
+      "medium": "https://i.pximg.net/c/540x540_70/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p7_master1200.jpg",
+      "large": "https://i.pximg.net/c/600x1200_90/img-master/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p7_master1200.jpg",
+      "original": "https://i.pximg.net/img-original/img/2026/10/28/20/35/39/169634184-fecbb9e30c16915fb66e717ec4e0488d_p7.jpg"
+     }
+    }
+   ],
+   "total_view": 56788,
+   "total_bookmarks": 788,
+   "is_bookmarked": false,
+   "visible": true,
+   "is_muted": false,
+   "is_tag_full_lock": true,
+   "seasonal_effect_animation_urls": null,
+   "event_banners": null,
+   "total_comments": 1,
+   "illust_ai_type": 1,
+   "illust_book_style": 0,
+   "request": null
+  }
+ }
+}

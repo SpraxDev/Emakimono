@@ -1,0 +1,49 @@
+{
+ "illust_series_details": [
+  {
+   "id": 12476425,
+   "title": "Title 7",
+   "caption": "Invented text.",
+   "cover_image_urls": {
+    "medium": "https://i.pximg.net/c/782x410_80_a2_g5/illust-series-cover-original/img/2026/08/21/14/42/57/sT7hS1UkZkVlXcOl1trm7CmDi6ot5q5E.png"
+   },
+   "series_work_count": 6,
+   "create_date": "2026-08-21T14:38:43+09:00",
+   "width": 1200,
+   "height": 630,
+   "user": {
+    "id": 4011,
+    "name": "Artist 5",
+    "account": "artist_6",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+    },
+    "is_followed": true,
+    "is_accept_request": false
+   }
+  },
+  {
+   "id": 12375555,
+   "title": "Title 8",
+   "caption": "Invented text.",
+   "cover_image_urls": {
+    "medium": "https://i.pximg.net/c/782x410_80_a2_g2/img-master/img/2026/10/23/10/27/36/151132149-7ebca7e43628711f17a671bfc66d276b_p0_master1200.jpg"
+   },
+   "series_work_count": 5,
+   "create_date": "2026-05-21T12:08:51+09:00",
+   "width": 2040,
+   "height": 2894,
+   "user": {
+    "id": 4011,
+    "name": "Artist 5",
+    "account": "artist_6",
+    "profile_image_urls": {
+     "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+    },
+    "is_followed": true,
+    "is_accept_request": false
+   }
+  }
+ ],
+ "next_url": null
+}

@@ -1,0 +1,20 @@
+{
+ "user": {
+  "id": 4011,
+  "name": "Artist 5",
+  "account": "artist_6",
+  "profile_image_urls": {
+   "medium": "https://i.pximg.net/user-profile/img/2025/01/01/00/00/00/avatar_170.jpg"
+  },
+  "comment": "Invented text.",
+  "is_followed": true,
+  "is_access_blocking_user": false
+ },
+ "profile": {
+  "total_illusts": 1828,
+  "total_manga": 775,
+  "total_illust_series": 2,
+  "total_illust_bookmarks_public": 0,
+  "total_follow_users": 0
+ }
+}
