@@ -5,6 +5,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
 import dev.sprax.emakimono.ui.common.VIEWED_WORK_ID
+import dev.sprax.emakimono.ui.downloads.DOWNLOADS_ENTERED
 import dev.sprax.emakimono.ui.search.SEARCH_WORD
 import kotlinx.serialization.Serializable
 
@@ -76,6 +77,13 @@ class Nav(private val navController: NavHostController) {
     fun openSettings() = openUnlessShown(SettingsPage)
 
     fun openRateLimitLog() = openUnlessShown(RateLimitLog)
+
+    fun openDownloads() {
+        val onTab = navController.currentBackStackEntry?.destination?.hasRoute<Downloads>() == true
+        if (onTab || navController.popBackStack<Downloads>(inclusive = false)) return
+        openTopLevel(Downloads)
+        navController.getBackStackEntry<Downloads>().savedStateHandle[DOWNLOADS_ENTERED] = true
+    }
 
     fun openTopLevel(route: Any) = navController.navigate(route) {
         popUpTo(Home) { saveState = true }
