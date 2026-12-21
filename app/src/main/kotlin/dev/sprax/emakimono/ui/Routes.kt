@@ -5,6 +5,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
 import dev.sprax.emakimono.ui.common.VIEWED_WORK_ID
+import dev.sprax.emakimono.ui.search.SEARCH_WORD
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -61,6 +62,15 @@ class Nav(private val navController: NavHostController) {
 
     fun openResults(word: String, exactTag: Boolean) = openUnlessShown(Results(word, exactTag))
 
+    fun backToSearch(word: String) {
+        if (!navController.popBackStack<Search>(inclusive = false)) {
+            popToTabRoot()
+            openTopLevel(Search)
+            navController.popBackStack<Search>(inclusive = false)
+        }
+        navController.getBackStackEntry<Search>().savedStateHandle[SEARCH_WORD] = word
+    }
+
     fun openFollowing() = openUnlessShown(FollowingList)
 
     fun openSettings() = openUnlessShown(SettingsPage)
@@ -84,6 +94,13 @@ class Nav(private val navController: NavHostController) {
 
     fun backFromViewer(entry: NavBackStackEntry) {
         if (navController.currentBackStackEntry?.id == entry.id) navController.popBackStack()
+    }
+
+    private fun popToTabRoot() {
+        val _ = navController.popBackStack<Likes>(inclusive = false) ||
+            navController.popBackStack<Downloads>(inclusive = false) ||
+            navController.popBackStack<You>(inclusive = false) ||
+            navController.popBackStack<Home>(inclusive = false)
     }
 
     // The second tap of a double tap would open the destination twice.
