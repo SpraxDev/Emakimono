@@ -1,0 +1,29 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: gradle
+      - uses: android-actions/setup-android@v4
+        with:
+          log-accepted-android-sdk-licenses: false
+      - run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+      - name: Push main to GitHub
+        if: ${{ github.event_name == 'push' && vars.MIRROR_GITHUB_REPO != '' }}
+        env:
+          REPO: ${{ vars.MIRROR_GITHUB_REPO }}
+          TOKEN: ${{ secrets.MIRROR_GITHUB_TOKEN }}
+        run: git push "https://x-access-token:$TOKEN@github.com/$REPO.git" "$GITHUB_SHA:refs/heads/main"
