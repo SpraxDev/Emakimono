@@ -1,6 +1,7 @@
 package dev.sprax.emakimono
 
 import android.content.Context
+import android.os.SystemClock
 import android.os.Build
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -37,6 +38,7 @@ import dev.sprax.emakimono.data.api.appendCappedLine
 import dev.sprax.emakimono.data.api.appApi
 import dev.sprax.emakimono.data.api.formatWait
 import dev.sprax.emakimono.data.api.gatedApiCall
+import dev.sprax.emakimono.data.feed.ArtistFeeds
 import dev.sprax.emakimono.data.feed.Feed
 import dev.sprax.emakimono.data.feed.FeedRegistry
 import dev.sprax.emakimono.data.feed.RecommendedFeed
@@ -306,8 +308,18 @@ class AppContainer(context: Context) {
     fun relatedFeed(workId: Long) =
         Feed(store, { appApi.related(workId) }, appApi::next, apiGate::awaitOpen, hintsNewer = false)
 
-    fun userWorksFeed(userId: Long, type: UserWorkType = UserWorkType.Illust) =
-        Feed(store, { appApi.userWorks(userId, type) }, appApi::next, apiGate::awaitOpen)
+    val artistFeeds = ArtistFeeds(
+        store,
+        { userId -> appApi.userWorks(userId, UserWorkType.Illust) },
+        appApi::next,
+        apiGate::awaitOpen,
+        SystemClock::elapsedRealtime,
+    )
+
+    fun userWorksFeed(userId: Long, type: UserWorkType) = when (type) {
+        UserWorkType.Illust -> artistFeeds.feed(userId)
+        UserWorkType.Manga -> Feed(store, { appApi.userWorks(userId, type) }, appApi::next, apiGate::awaitOpen)
+    }
 
     fun followingFeed() = Feed(store, appApi::following, appApi::next, apiGate::awaitOpen)
 
@@ -342,6 +354,7 @@ class AppContainer(context: Context) {
     fun clearAccountData() {
         store.clear()
         feeds.clear()
+        artistFeeds.clear()
         clearLoginWebData()
     }
 

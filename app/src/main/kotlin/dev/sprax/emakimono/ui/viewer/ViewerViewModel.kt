@@ -97,6 +97,7 @@ class ViewerViewModel(
     private val cachedFile: suspend (url: String) -> File? = { null },
     private val headSize: suspend (url: String) -> Long? = { null },
     private val exports: StateFlow<Map<Long, ExportStep>> = MutableStateFlow(emptyMap()),
+    private val loadMoreFrom: suspend (userId: Long, feed: Feed) -> Unit = { _, feed -> feed.refresh() },
 ) : ViewModel() {
     private val feedState: StateFlow<FeedState> =
         feed?.state ?: MutableStateFlow(FeedState(ids = listOf(startWorkId), endReached = true))
@@ -219,9 +220,11 @@ class ViewerViewModel(
             return
         }
         val work = store.works.value[workId] ?: return
+        val moreFromFeed = userWorksFeed(work.userId)
         val details = WorkDetails(
             workId = workId,
-            moreFromFeed = userWorksFeed(work.userId),
+            moreFromFeed = moreFromFeed,
+            loadMoreFrom = { loadMoreFrom(work.userId, moreFromFeed) },
             relatedFeed = relatedFeed(workId),
             fetchSeriesPlace = work.seriesId?.let { { waitingOutRateLimits(awaitGate) { seriesPlace(workId) } } },
             feeds = feeds,
@@ -343,6 +346,7 @@ data class SeriesPlaceUi(val part: Int, val previousId: Long?, val nextId: Long?
 class WorkDetails(
     val workId: Long,
     private val moreFromFeed: Feed,
+    private val loadMoreFrom: suspend () -> Unit,
     private val relatedFeed: Feed,
     private val fetchSeriesPlace: (suspend () -> SeriesPlaceResult)?,
     private val feeds: FeedRegistry,
@@ -365,7 +369,7 @@ class WorkDetails(
     fun feedKeys(): List<String> = listOfNotNull(moreFromKey, relatedKey, seriesPlace.value?.feedKey)
 
     fun refreshMoreFrom() {
-        scope.launch { moreFromFeed.refresh() }
+        scope.launch { loadMoreFrom() }
     }
 
     fun refreshRelated() {

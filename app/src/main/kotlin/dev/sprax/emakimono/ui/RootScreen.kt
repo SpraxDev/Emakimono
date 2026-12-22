@@ -436,7 +436,7 @@ private fun Destinations(
                     container.messages,
                     container.feeds,
                     container::relatedFeed,
-                    container::userWorksFeed,
+                    container.artistFeeds::feed,
                     container.appApi::seriesPlace,
                     container.downloads::enqueue,
                     container.downloads.jobs,
@@ -446,6 +446,7 @@ private fun Destinations(
                     container::cachedImageFile,
                     container::imageSize,
                     container.downloads.exports,
+                    { userId, _ -> container.artistFeeds.refreshIfStale(userId) },
                 )
             }
             // The feed below learns the shown work ahead of time, so the system back gesture can preview it.
