@@ -37,7 +37,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 sealed interface AnimationState {
-    object Playing : AnimationState
+    data class Playing(val startedAtMs: Long, val loopMs: Long) : AnimationState
 
     data class Loading(val share: Float?) : AnimationState
 
@@ -84,10 +84,8 @@ private fun Player(
                     if (source == null) {
                         animation = open(animations, workId, { source = it }) { report(it) } ?: return@collectLatest
                     }
-                    play(checkNotNull(source), ring, checkNotNull(animation)) { image ->
-                        if (frame == null) report(AnimationState.Playing)
-                        frame = image
-                    }
+                    val loopMs = checkNotNull(animation).totalMs
+                    play(checkNotNull(source), ring, checkNotNull(animation), { report(AnimationState.Playing(it, loopMs)) }) { frame = it }
                 } catch (e: CancellationException) {
                     if (frame == null) report(null)
                     throw e
@@ -151,9 +149,16 @@ private suspend fun loadShowingProgress(
 
 private fun Progress.share(): Float? = total?.takeIf { it > 0 }?.let { (bytes.toFloat() / it).coerceIn(0f, 1f) }
 
-private suspend fun play(source: FrameSource, ring: FrameRing, animation: Animation, show: (ImageBitmap) -> Unit) {
+private suspend fun play(
+    source: FrameSource,
+    ring: FrameRing,
+    animation: Animation,
+    onStarted: (startedAtMs: Long) -> Unit,
+    show: (ImageBitmap) -> Unit,
+) {
     var image = withContext(Dispatchers.Default) { ring.decodeNext(source, 0) }
     val startedAt = SystemClock.uptimeMillis()
+    onStarted(startedAt)
     while (true) {
         show(image)
         ring.shown()
