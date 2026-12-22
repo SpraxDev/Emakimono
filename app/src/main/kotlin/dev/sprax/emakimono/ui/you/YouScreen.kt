@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sprax.emakimono.ui.common.OutwardGlyph
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
 import dev.sprax.emakimono.ui.viewer.openInBrowser
 import dev.sprax.emakimono.update.REPOSITORY_URL

@@ -57,14 +57,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import dev.sprax.emakimono.download.formatSize
-import dev.sprax.emakimono.ui.common.icon
 import dev.sprax.emakimono.ui.common.RightChevron
 import dev.sprax.emakimono.ui.common.DropDownIcon
+import dev.sprax.emakimono.ui.common.OutwardGlyph
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
-
-
-internal val OutwardGlyph = icon("Outward", "M9,5v2h6.59L4,18.59 5.41,20 17,8.41V15h2V5z")
-
 
 @Composable
 fun GroupHeading(text: String, first: Boolean = false) {

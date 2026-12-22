@@ -34,16 +34,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import dev.sprax.emakimono.download.formatSize
+import dev.sprax.emakimono.ui.common.CloseIcon
+import dev.sprax.emakimono.ui.common.DownloadIcon
 import dev.sprax.emakimono.ui.common.FilledHeart
 import dev.sprax.emakimono.ui.common.FollowButton
 import dev.sprax.emakimono.ui.common.FollowMenu
+import dev.sprax.emakimono.ui.common.LinkIcon
 import dev.sprax.emakimono.ui.common.ListImage
+import dev.sprax.emakimono.ui.common.LockIcon
 import dev.sprax.emakimono.ui.common.MenuItem
 import dev.sprax.emakimono.ui.common.MoreVertical
 import dev.sprax.emakimono.ui.common.OutlinedHeart
+import dev.sprax.emakimono.ui.common.OutwardGlyph
+import dev.sprax.emakimono.ui.common.ShareIcon
 import dev.sprax.emakimono.ui.common.TopBar
 import dev.sprax.emakimono.ui.common.TopBarTitle
-import dev.sprax.emakimono.ui.common.icon
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
 
 class WorkActions(
@@ -98,9 +103,9 @@ private fun MoreButton(actions: WorkActions) {
 @Composable
 fun WorkMenu(expanded: Boolean, onDismiss: () -> Unit, actions: WorkActions) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = EmakimonoColors.Bar) {
-        MenuItem("Share link", onDismiss, actions.onShareLink)
-        actions.onDownloadAll?.let { MenuItem("Download all images", onDismiss, it) }
-        MenuItem("Open in browser", onDismiss, actions.onOpenInBrowser)
+        MenuItem("Share link", LinkIcon, onDismiss, actions.onShareLink)
+        actions.onDownloadAll?.let { MenuItem("Download all images", DownloadIcon, onDismiss, it) }
+        MenuItem("Open in browser", OutwardGlyph, onDismiss, actions.onOpenInBrowser)
     }
 }
 
@@ -108,10 +113,10 @@ fun WorkMenu(expanded: Boolean, onDismiss: () -> Unit, actions: WorkActions) {
 fun ImageMenu(expanded: Boolean, onDismiss: () -> Unit, actions: WorkActions) {
     if (expanded) LaunchedEffect(Unit) { actions.onMenuOpened() }
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = EmakimonoColors.Bar) {
-        actions.onShareImage?.let { MenuItem(withSize("Share image", actions.imageSize), onDismiss, it) }
-        actions.onShareOriginal?.let { MenuItem(withSize("Share original", actions.originalSize), onDismiss, it) }
-        actions.onShareVideo?.let { MenuItem("Share video", onDismiss, it) }
-        MenuItem(actions.downloadPageLabel, onDismiss, actions.onDownloadPage)
+        actions.onShareImage?.let { MenuItem(withSize("Share image", actions.imageSize), ShareIcon, onDismiss, it) }
+        actions.onShareOriginal?.let { MenuItem(withSize("Share original", actions.originalSize), ShareIcon, onDismiss, it) }
+        actions.onShareVideo?.let { MenuItem("Share video", ShareIcon, onDismiss, it) }
+        MenuItem(actions.downloadPageLabel, DownloadIcon, onDismiss, actions.onDownloadPage)
     }
 }
 
@@ -188,9 +193,9 @@ private fun LikeButton(liked: Boolean, private: Boolean, actions: WorkActions) {
             }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = EmakimonoColors.Bar) {
-            MenuItem("Like publicly", { open = false }, actions.onLikePublicly)
-            MenuItem("Like privately", { open = false }, actions.onLikePrivately)
-            if (liked) MenuItem("Remove like", { open = false }, actions.onRemoveLike)
+            MenuItem("Like publicly", OutlinedHeart, { open = false }, actions.onLikePublicly)
+            MenuItem("Like privately", LockIcon, { open = false }, actions.onLikePrivately)
+            if (liked) MenuItem("Remove like", CloseIcon, { open = false }, actions.onRemoveLike)
         }
     }
 }
@@ -212,10 +217,3 @@ fun openInBrowser(context: Context, url: String, onNoBrowser: () -> Unit) {
         onNoBrowser()
     }
 }
-
-private val LockIcon = icon(
-    "Lock",
-    "M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10" +
-        "c0,-1.1 -0.9,-2 -2,-2zM12,17c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zM15.1,8H8.9V6" +
-        "c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z",
-)

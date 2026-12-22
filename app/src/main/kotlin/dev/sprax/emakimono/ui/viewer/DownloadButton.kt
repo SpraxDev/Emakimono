@@ -30,7 +30,12 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
 import dev.sprax.emakimono.data.settings.LocalSettings
+import dev.sprax.emakimono.ui.common.DownloadIcon
+import dev.sprax.emakimono.ui.common.DownloadsIcon
+import dev.sprax.emakimono.ui.common.ImageIcon
+import dev.sprax.emakimono.ui.common.ImagesIcon
 import dev.sprax.emakimono.ui.common.MenuItem
+import dev.sprax.emakimono.ui.common.RetryIcon
 import dev.sprax.emakimono.ui.common.icon
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
 import kotlinx.coroutines.launch
@@ -78,16 +83,16 @@ fun DownloadButton(state: WorkDownload, pageCount: Int, actions: DownloadActions
         DropdownMenu(expanded = open, onDismissRequest = close, containerColor = EmakimonoColors.Bar) {
             when (val shown = stateAtOpen) {
                 WorkDownload.None -> {
-                    MenuItem("This image", close) { actions.onDownload(listOf(pageAtOpen)) }
-                    MenuItem("All $pageCount images", close) { actions.onDownload(null) }
+                    MenuItem("This image", ImageIcon, close) { actions.onDownload(listOf(pageAtOpen)) }
+                    MenuItem("All $pageCount images", ImagesIcon, close) { actions.onDownload(null) }
                 }
                 is WorkDownload.Active -> {
-                    if (shown.failed) MenuItem("Retry", close) { actions.onDownload(null) }
-                    MenuItem("Show in Downloads", close, actions.onShowInDownloads)
+                    if (shown.failed) MenuItem("Retry", RetryIcon, close) { actions.onDownload(null) }
+                    MenuItem("Show in Downloads", DownloadsIcon, close, actions.onShowInDownloads)
                 }
                 is WorkDownload.Saved -> {
-                    MenuItem("Open saved file", close) { actions.onOpenSaved(shown.firstUri) }
-                    MenuItem("Download again", close, actions.onDownloadAgain)
+                    MenuItem("Open saved file", ImageIcon, close) { actions.onOpenSaved(shown.firstUri) }
+                    MenuItem("Download again", DownloadIcon, close, actions.onDownloadAgain)
                 }
             }
         }
@@ -149,7 +154,5 @@ fun openSavedFile(context: Context, uri: String, onNoApp: () -> Unit) {
         onNoApp()
     }
 }
-
-private val DownloadIcon = icon("Download", "M5,20h14v-2H5v2zM19,9h-4V3H9v6H5l7,7 7,-7z")
 
 private val CheckIcon = icon("Check", "M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41z")

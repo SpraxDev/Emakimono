@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.sprax.emakimono.ui.common.DownloadsIcon
 import dev.sprax.emakimono.ui.common.icon
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
 
@@ -121,12 +122,6 @@ private val LikesIcon = icon(
         "L12,21.35l1.45,-1.32C18.6,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3zM12.1,18.55l-0.1,0.1 -0.1,-0.1" +
         "C7.14,14.24 4,11.39 4,8.5 4,6.5 5.5,5 7.5,5c1.54,0 3.04,0.99 3.57,2.36h1.87C13.46,5.99 14.96,5 16.5,5" +
         "c2,0 3.5,1.5 3.5,3.5 0,2.89 -3.14,5.74 -7.9,10.05z",
-)
-
-private val DownloadsIcon = icon(
-    "Downloads",
-    "M18,15v3H6v-3H4v3c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2v-3H18zM17,11l-1.41,-1.41L13,12.17V4h-2v8.17" +
-        "L8.41,9.59L7,11l5,5L17,11z",
 )
 
 private val YouIcon = icon(

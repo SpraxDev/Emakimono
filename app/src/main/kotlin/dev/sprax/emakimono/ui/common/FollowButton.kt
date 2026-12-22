@@ -39,9 +39,9 @@ fun FollowButton(followed: Boolean, private: Boolean, onClick: () -> Unit, menu:
     Box {
         ToggleButton(followed, label, onClick, onLongClick = { open = true }, onLongClickLabel = "Follow options")
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = EmakimonoColors.Bar) {
-            MenuItem("Follow publicly", { open = false }, menu.onFollowPublicly)
-            MenuItem("Follow privately", { open = false }, menu.onFollowPrivately)
-            if (followed) MenuItem("Unfollow", { open = false }, menu.onUnfollow)
+            MenuItem("Follow publicly", PersonIcon, { open = false }, menu.onFollowPublicly)
+            MenuItem("Follow privately", LockIcon, { open = false }, menu.onFollowPrivately)
+            if (followed) MenuItem("Unfollow", CloseIcon, { open = false }, menu.onUnfollow)
         }
     }
 }
