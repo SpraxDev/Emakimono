@@ -1,7 +1,6 @@
 package dev.sprax.emakimono.ui.common
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,11 +31,7 @@ fun WorkTile(tile: TileUi, onOpen: () -> Unit, onToggleLike: () -> Unit, modifie
             .aspectRatio(tile.aspectRatio)
             .background(EmakimonoColors.Bar),
     ) {
-        RetryImage(
-            url = tile.imageUrl,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().clickable(onClick = onOpen),
-        )
+        TileImage(tile.id, tile.imageUrl, onOpen, Modifier.fillMaxSize())
         tile.badge?.let { Badge(it, Modifier.align(Alignment.BottomStart)) }
         HeartButton(tile.liked, onToggleLike, Modifier.align(Alignment.BottomEnd))
     }

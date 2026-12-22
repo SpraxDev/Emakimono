@@ -131,8 +131,7 @@ private fun PreviewRow(row: ArtistRowUi, actions: ArtistActions) {
                 Spacer(Modifier.weight(1f))
             } else {
                 PreviewTile(
-                    imageUrl = preview.imageUrl,
-                    liked = preview.liked,
+                    preview = preview,
                     onOpen = { actions.onOpenPreview(row.id, preview.id) },
                     onToggleLike = { actions.onToggleLike(preview.id) },
                     modifier = Modifier.weight(1f),

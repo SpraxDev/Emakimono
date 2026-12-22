@@ -52,8 +52,7 @@ fun RankingsRow(
         ) {
             items(works, key = { it.id }) { work ->
                 PreviewTile(
-                    imageUrl = work.imageUrl,
-                    liked = work.liked,
+                    preview = work,
                     onOpen = { onOpen(work.id) },
                     onToggleLike = { onToggleLike(work.id) },
                     modifier = Modifier.size(120.dp),

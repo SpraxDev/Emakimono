@@ -57,6 +57,7 @@ import androidx.navigation.toRoute
 import dev.sprax.emakimono.AppContainer
 import dev.sprax.emakimono.ui.common.LocalImageGate
 import dev.sprax.emakimono.ui.common.LocalPreloadAllowed
+import dev.sprax.emakimono.ui.common.LocalTileDownload
 import dev.sprax.emakimono.ui.common.RateLimitBanner
 import dev.sprax.emakimono.ui.downloads.DownloadsScreen
 import dev.sprax.emakimono.ui.downloads.DownloadsViewModel
@@ -78,6 +79,7 @@ import dev.sprax.emakimono.ui.series.SeriesViewModel
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
 import dev.sprax.emakimono.ui.viewer.VIEWER_BAR_HEIGHT
 import dev.sprax.emakimono.ui.viewer.ViewerScreen
+import dev.sprax.emakimono.ui.viewer.rememberAskNotificationsOnce
 import dev.sprax.emakimono.ui.viewer.ViewerViewModel
 import dev.sprax.emakimono.ui.viewer.shouldPreload
 import dev.sprax.emakimono.ui.you.FollowingScreen
@@ -116,7 +118,16 @@ fun RootScreen(container: AppContainer) {
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
         Scaffold(topBar = { RateLimitBanner(gates) }, contentWindowInsets = WindowInsets(0)) { padding ->
             Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-                CompositionLocalProvider(LocalImageGate provides container.imageGate, LocalPreloadAllowed provides preloadAllowed) {
+                val askNotifications = rememberAskNotificationsOnce(container.settings)
+                val downloadTile = { workId: Long ->
+                    askNotifications()
+                    container.tileDownloads.download(workId)
+                }
+                CompositionLocalProvider(
+                    LocalImageGate provides container.imageGate,
+                    LocalPreloadAllowed provides preloadAllowed,
+                    LocalTileDownload provides downloadTile,
+                ) {
                     Screens(container, onBarHeight = { barHeight = it })
                 }
             }

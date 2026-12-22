@@ -361,8 +361,7 @@ private fun PreviewRow(shownWorkId: Long, details: WorkDetailsUi, actions: Detai
     ) {
         items(details.moreFrom, key = { it.id }) { preview ->
             PreviewTile(
-                imageUrl = preview.imageUrl,
-                liked = preview.liked,
+                preview = preview,
                 onOpen = { actions.onOpen(details.moreFromFeedKey, preview.id) },
                 onToggleLike = { actions.onToggleLike(preview.id) },
                 modifier = Modifier.size(112.dp),

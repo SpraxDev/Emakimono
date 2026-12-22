@@ -66,6 +66,7 @@ import dev.sprax.emakimono.download.startDownloadService
 import dev.sprax.emakimono.download.unmeteredState
 import dev.sprax.emakimono.ui.common.CalmFetcherFactory
 import dev.sprax.emakimono.ui.common.Messages
+import dev.sprax.emakimono.ui.common.TileDownloads
 import dev.sprax.emakimono.ui.viewer.OriginalFetcher
 import dev.sprax.emakimono.ui.viewer.Sharer
 import dev.sprax.emakimono.ui.viewer.headSize
@@ -263,6 +264,8 @@ class AppContainer(context: Context) {
     )
 
     val openDownloadsRequests = OneShotRequest()
+
+    val tileDownloads = TileDownloads(store, downloads::enqueue, savedFiles::pages, messages, scope)
 
     val pendingLink = PendingLink()
 
