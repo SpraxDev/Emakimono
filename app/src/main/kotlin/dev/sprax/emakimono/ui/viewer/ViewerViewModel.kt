@@ -404,7 +404,6 @@ class WorkDetails(
     private fun toUi(moreFrom: FeedState, related: FeedState, works: Map<Long, Work>, series: SeriesPlaceUi?) = WorkDetailsUi(
         moreFromFeedKey = moreFromKey,
         moreFrom = moreFrom.ids
-            .filter { it != workId }
             .mapNotNull { works[it]?.toPreview() }
             .take(MORE_FROM_COUNT),
         moreFromLoad = moreFrom.refresh,

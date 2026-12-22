@@ -110,15 +110,15 @@ class WorkDetailsTest {
         assertNotNull(vm.details.value[2])
     }
 
-    @Test fun more_from_excludes_the_shown_work_and_caps_at_ten() = runTest {
+    @Test fun more_from_includes_the_shown_work_and_caps_at_ten() = runTest {
         val store = EntityStore()
         val artistWorks = (1L..12L).map(::illustrated)
         val api = DetailsApi(userWorksPage = { page(artistWorks) })
         val vm = viewModel(store, loadedFeed(store, listOf(illustrated(3))), api)
         vm.requestDetails(3)
         val moreFrom = vm.details.value.getValue(3).state.value.moreFrom
-        assertEquals(listOf(1L, 2L, 4L, 5L, 6L, 7L, 8L, 9L, 10L, 11L), moreFrom.map { it.id })
-        assertEquals("s4", moreFrom[2].imageUrl)
+        assertEquals((1L..10L).toList(), moreFrom.map { it.id })
+        assertEquals("s3", moreFrom[2].imageUrl)
     }
 
     @Test fun related_failure_does_not_affect_more_from() = runTest {

@@ -145,17 +145,17 @@ fun LazyListScope.workDetails(
         item(key = DETAILS_PENDING) { Spacer(Modifier.fillParentMaxHeight()) }
         return
     }
-    moreFromSection(work.artistName, details, actions)
+    moreFromSection(work, details, actions)
     relatedSection(details, actions)
 }
 
-private fun LazyListScope.moreFromSection(artistName: String, details: WorkDetailsUi, actions: DetailsActions) {
+private fun LazyListScope.moreFromSection(work: ViewerWork, details: WorkDetailsUi, actions: DetailsActions) {
     val load = details.moreFromLoad
     if (load == LoadState.Idle && details.moreFrom.isEmpty()) return
-    item(key = "more-from-heading") { MoreFromHeading(artistName, actions.onOpenArtist) }
+    item(key = "more-from-heading") { MoreFromHeading(work.artistName, actions.onOpenArtist) }
     item(key = "more-from") {
         when {
-            details.moreFrom.isNotEmpty() -> PreviewRow(details, actions)
+            details.moreFrom.isNotEmpty() -> PreviewRow(work.id, details, actions)
             load is LoadState.Failed -> SectionFailure("Couldn't load", actions.onRetryMoreFrom)
             else -> SectionSpinner()
         }
@@ -351,7 +351,7 @@ private fun MoreFromHeading(artistName: String, onSeeAll: () -> Unit) {
 }
 
 @Composable
-private fun PreviewRow(details: WorkDetailsUi, actions: DetailsActions) {
+private fun PreviewRow(shownWorkId: Long, details: WorkDetailsUi, actions: DetailsActions) {
     val rowState = rememberLazyListState()
     PreloadAhead(details.moreFrom, columns = 1, rowState::lastVisibleIndex) { listOf(it.imageUrl) }
     LazyRow(
@@ -366,6 +366,7 @@ private fun PreviewRow(details: WorkDetailsUi, actions: DetailsActions) {
                 onOpen = { actions.onOpen(details.moreFromFeedKey, preview.id) },
                 onToggleLike = { actions.onToggleLike(preview.id) },
                 modifier = Modifier.size(112.dp),
+                shownNow = preview.id == shownWorkId,
             )
         }
     }
