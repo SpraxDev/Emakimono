@@ -105,7 +105,7 @@ fun RootScreen(container: AppContainer) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(container.messages, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            container.messages.events.collect { snackbar.showSnackbar(it) }
+            container.messages.events.collectLatest { snackbar.showSnackbar(it) }
         }
     }
     val gates = remember(container) { listOf(container.apiGate, container.imageGate) }
