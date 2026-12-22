@@ -26,4 +26,4 @@ jobs:
         env:
           REPO: ${{ vars.MIRROR_GITHUB_REPO }}
           TOKEN: ${{ secrets.MIRROR_GITHUB_TOKEN }}
-        run: git push "https://x-access-token:$TOKEN@github.com/$REPO.git" "$GITHUB_SHA:refs/heads/main"
+        run: git push --force "https://x-access-token:$TOKEN@github.com/$REPO.git" "$GITHUB_SHA:refs/heads/main"
