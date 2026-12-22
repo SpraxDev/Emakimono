@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -97,18 +100,16 @@ fun ViewerScreen(
         }
     }
     val browse = { url: String -> openInBrowser(context, url) { viewModel.showMessage("No app can open this link") } }
-    var shownPage by remember { mutableStateOf(ShownPage(workId = 0, index = 0)) }
+    val shownPages = remember { mutableStateMapOf<Long, Int>() }
     val askNotifications = rememberAskNotificationsOnce(settings)
     val download = { work: ViewerWork, pages: List<Int>?, again: Boolean ->
         askNotifications()
         viewModel.download(work.id, pages, again)
     }
-    val settled = state.works.getOrNull(pagerState.settledPage)
-    val settledActions = settled?.let { workActions(viewModel, it, it.shownIndex(shownPage), sizes, share, browse, onOpenArtist, download) }
-    val settledDownload = settled?.let { remember(viewModel, it.id) { viewModel.downloadState(it.id) } }?.collectAsStateWithLifecycle()
-    val downloadActions = settled?.let { work ->
+    val actionsOf = { work: ViewerWork, page: Int -> workActions(viewModel, work, page, sizes, share, browse, onOpenArtist, download) }
+    val downloadActionsOf = { work: ViewerWork ->
         DownloadActions(
-            shownPage = { work.shownIndex(shownPage) },
+            shownPage = { shownPages[work.id] ?: 0 },
             onDownload = { pages -> download(work, pages, false) },
             onDownloadAgain = { download(work, null, true) },
             onShowInDownloads = onOpenDownloads,
@@ -119,7 +120,15 @@ fun ViewerScreen(
     TrackShownWork(pagerState, state.works, viewModel)
     RefreshSavedOnResume(viewModel)
     Column(modifier.fillMaxSize().background(EmakimonoColors.Wall)) {
-        ViewerTopBar(settled?.title.orEmpty(), settled?.pageLabel(shownPage), settledActions, onBack)
+        val current = state.works.getOrNull(pagerState.currentPage)
+        ViewerTopBar(
+            actions = current?.let { actionsOf(it, shownPages[it.id] ?: 0) },
+            onBack = onBack,
+        ) { titleModifier ->
+            SwipedAlong(pagerState, titleModifier) { index ->
+                state.works.getOrNull(index)?.let { ViewerTitle(it.title, it.pageLabel(shownPages[it.id] ?: 0)) }
+            }
+        }
         HorizontalPager(
             state = pagerState,
             beyondViewportPageCount = 0,
@@ -128,36 +137,68 @@ fun ViewerScreen(
             modifier = Modifier.weight(1f).fillMaxWidth(),
         ) { index ->
             val work = state.works.getOrNull(index)
-            if (work == null) {
-                AppendPage(state.append, viewModel::loadMore)
-            } else {
-                val holder = details[work.id]
-                val detailsUi = holder?.state?.collectAsStateWithLifecycle()?.value
-                WorkView(
-                    work = work,
-                    details = detailsUi,
-                    actions = detailsActions(viewModel, work, holder, onOpenWork, onOpenArtist, onOpenSeries, onOpenTag),
-                    pages = PageCallbacks(
-                        menu = { page -> workActions(viewModel, work, page, sizes, share, browse, onOpenArtist, download) },
-                        onOriginalFailed = { viewModel.showMessage("Couldn't load the original") },
-                    ),
-                    isSettled = index == pagerState.settledPage,
-                    animations = animations,
-                    onPageShown = { shownPage = ShownPage(work.id, it) },
-                )
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    if (work == null) {
+                        AppendPage(state.append, viewModel::loadMore)
+                    } else {
+                        val holder = details[work.id]
+                        val detailsUi = holder?.state?.collectAsStateWithLifecycle()?.value
+                        WorkView(
+                            work = work,
+                            details = detailsUi,
+                            actions = detailsActions(viewModel, work, holder, onOpenWork, onOpenArtist, onOpenSeries, onOpenTag),
+                            pages = PageCallbacks(
+                                menu = { page -> actionsOf(work, page) },
+                                onOriginalFailed = { viewModel.showMessage("Couldn't load the original") },
+                            ),
+                            isSettled = index == pagerState.settledPage,
+                            animations = animations,
+                            onPageShown = { shownPages[work.id] = it },
+                        )
+                    }
+                }
+                WorkBottomBar(viewModel, work, actionsOf, downloadActionsOf)
             }
         }
-        ViewerBottomBar(settled, settledActions, settledDownload?.value ?: WorkDownload.None, downloadActions)
     }
 }
 
-private data class ShownPage(val workId: Long, val index: Int)
+@Composable
+private fun WorkBottomBar(
+    viewModel: ViewerViewModel,
+    work: ViewerWork?,
+    actionsOf: (ViewerWork, page: Int) -> WorkActions,
+    downloadActionsOf: (ViewerWork) -> DownloadActions,
+) {
+    if (work == null) {
+        ViewerBottomBar(null, null, WorkDownload.None, null)
+        return
+    }
+    val download by remember(viewModel, work.id) { viewModel.downloadState(work.id) }.collectAsStateWithLifecycle()
+    ViewerBottomBar(work, actionsOf(work, 0), download, downloadActionsOf(work))
+}
 
-private fun ViewerWork.shownIndex(shown: ShownPage) = if (shown.workId == id) shown.index else 0
+// Shows what belongs to each work at the place the pager has swiped it to.
+@Composable
+private fun SwipedAlong(pagerState: PagerState, modifier: Modifier, content: @Composable (index: Int) -> Unit) {
+    Box(modifier.clipToBounds()) {
+        val current = pagerState.currentPage
+        for (index in current - 1..current + 1) {
+            key(index) {
+                Box(
+                    Modifier.fillMaxWidth().graphicsLayer {
+                        translationX = (index - pagerState.currentPage - pagerState.currentPageOffsetFraction) * size.width
+                    },
+                ) { content(index) }
+            }
+        }
+    }
+}
 
-private fun ViewerWork.pageLabel(shown: ShownPage): String? {
+private fun ViewerWork.pageLabel(shown: Int): String? {
     if (pages.size <= 1) return null
-    return "Page ${shownIndex(shown) + 1} of ${pages.size}"
+    return "Page ${shown + 1} of ${pages.size}"
 }
 
 enum class ShareKind { Link, Image, Original, Video }
@@ -283,8 +324,8 @@ private fun WorkView(
     val pageCount = work.pages.size
     val currentPage by remember(listState, pageCount) { derivedStateOf { listState.mostVisiblePage(pageCount) } }
     val reportPage by rememberUpdatedState(onPageShown)
-    LaunchedEffect(listState, pageCount, isSettled) {
-        if (isSettled) snapshotFlow { currentPage }.collect { reportPage(it) }
+    LaunchedEffect(listState, pageCount) {
+        snapshotFlow { currentPage }.collect { reportPage(it) }
     }
     RequestDetailsWhenNear(listState, pageCount, isSettled, actions.onRequest)
     LoadMoreRelatedNearEnd(listState, details, actions.onLoadMoreRelated)

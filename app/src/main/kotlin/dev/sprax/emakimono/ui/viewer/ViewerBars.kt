@@ -42,6 +42,7 @@ import dev.sprax.emakimono.ui.common.MenuItem
 import dev.sprax.emakimono.ui.common.MoreVertical
 import dev.sprax.emakimono.ui.common.OutlinedHeart
 import dev.sprax.emakimono.ui.common.TopBar
+import dev.sprax.emakimono.ui.common.TopBarTitle
 import dev.sprax.emakimono.ui.common.icon
 import dev.sprax.emakimono.ui.theme.EmakimonoColors
 
@@ -66,12 +67,19 @@ class WorkActions(
 )
 
 @Composable
-fun ViewerTopBar(title: String, pageLabel: String?, actions: WorkActions?, onBack: () -> Unit) {
-    TopBar(title, onBack) {
+fun ViewerTopBar(actions: WorkActions?, onBack: () -> Unit, title: @Composable (Modifier) -> Unit) {
+    TopBar(onBack, title = { title(Modifier.weight(1f)) }) {
+        if (actions != null) MoreButton(actions)
+    }
+}
+
+@Composable
+fun ViewerTitle(title: String, pageLabel: String?) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        TopBarTitle(title, Modifier.weight(1f))
         if (pageLabel != null) {
             Text(pageLabel, color = EmakimonoColors.Dim, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 8.dp))
         }
-        if (actions != null) MoreButton(actions)
     }
 }
 
