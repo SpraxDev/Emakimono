@@ -38,6 +38,8 @@ internal val DownloadsIcon = icon(
         "L8.41,9.59L7,11l5,5L17,11z",
 )
 
+internal val PlayIcon = icon("Play", "M8,5v14l11,-7z")
+
 internal val LockIcon = icon(
     "Lock",
     "M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10" +

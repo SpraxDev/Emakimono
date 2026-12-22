@@ -79,7 +79,7 @@ fun LazyListScope.workPages(
     if (work.type == WorkType.Ugoira) {
         item(key = "animated") {
             PlaybackBar(playback?.state.takeIf { playback?.playing == true } as? AnimationState.Playing)
-            AnimationLine(playback?.state, { playback?.onRetry() })
+            AnimationTrouble(playback?.state, { playback?.onRetry() })
         }
     }
 }
@@ -177,11 +177,16 @@ fun loopShare(startedAtMs: Long, loopMs: Long, nowMs: Long): Float =
     ((nowMs - startedAtMs).coerceAtLeast(0) % loopMs).toFloat() / loopMs
 
 @Composable
-private fun AnimationLine(state: AnimationState?, onRetry: () -> Unit) {
+private fun AnimationTrouble(state: AnimationState?, onRetry: () -> Unit) {
+    val text = when (state) {
+        AnimationState.Limited -> "Waiting for Pixiv's rate limit"
+        AnimationState.Failed -> "Couldn't load the animation"
+        else -> return
+    }
     Row(Modifier.height(48.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         val failed = state == AnimationState.Failed
         Text(
-            text = animationLineText(state),
+            text = text,
             color = if (failed) EmakimonoColors.Fault else EmakimonoColors.Paper,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
@@ -193,11 +198,4 @@ private fun AnimationLine(state: AnimationState?, onRetry: () -> Unit) {
             TextButton(onClick = onRetry) { Text("Retry", color = EmakimonoColors.Paper) }
         }
     }
-}
-
-private fun animationLineText(state: AnimationState?): String = when (state) {
-    null, is AnimationState.Playing -> "Animated"
-    is AnimationState.Loading -> "Loading animation"
-    AnimationState.Limited -> "Waiting for Pixiv's rate limit"
-    AnimationState.Failed -> "Couldn't load the animation"
 }

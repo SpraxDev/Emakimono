@@ -8,19 +8,19 @@ data class TileUi(
     val imageUrl: String,
     val aspectRatio: Float,
     val badge: String?,
+    val animated: Boolean,
     val liked: Boolean,
 )
 
 fun Work.toTile(): TileUi? {
     val firstPage = pages.firstOrNull() ?: return null
-    return TileUi(id, firstPage.mediumUrl, aspectRatio(), badge(), isBookmarked)
+    return TileUi(id, firstPage.mediumUrl, aspectRatio(), badge(), type == WorkType.Ugoira, isBookmarked)
 }
 
 private fun Work.aspectRatio(): Float =
     if (width <= 0 || height <= 0) 1f else (width.toFloat() / height).coerceIn(0.5f, 2f)
 
 private fun Work.badge(): String? = when {
-    type == WorkType.Ugoira -> "Animated"
     seriesId != null -> "Series"
     pages.size > 1 -> "${pages.size} images"
     else -> null

@@ -73,7 +73,7 @@ class ArtistPaneTest {
         assertEquals("u1", rows.first().name)
         assertFalse(rows.first().followed)
         assertEquals(
-            listOf(PreviewUi(11, "s11", false), PreviewUi(12, "s12", false), PreviewUi(13, "s13", false)),
+            listOf(PreviewUi(11, "s11", false, false), PreviewUi(12, "s12", false, false), PreviewUi(13, "s13", false, false)),
             rows.first().previews,
         )
         assertEquals(listOf(21L), rows.last().previews.map { it.id })

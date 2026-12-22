@@ -244,11 +244,12 @@ class HomeViewModelTest {
     }
 
     @Test fun badge_rules() = runTest {
-        assertEquals("Animated", tileFor(tileWork(1).copy(type = WorkType.Ugoira)).badge)
+        assertNull(tileFor(tileWork(1).copy(type = WorkType.Ugoira)).badge)
+        assertEquals(true, tileFor(tileWork(1).copy(type = WorkType.Ugoira)).animated)
         assertEquals("Series", tileFor(tileWork(1).copy(seriesId = 5)).badge)
         assertEquals("4 images", tileFor(tileWork(1, pages = 4)).badge)
         assertNull(tileFor(tileWork(1)).badge)
-        assertEquals("Animated", tileFor(tileWork(1).copy(type = WorkType.Ugoira, seriesId = 5)).badge)
+        assertEquals("Series", tileFor(tileWork(1).copy(type = WorkType.Ugoira, seriesId = 5)).badge)
     }
 
     @Test fun aspect_ratio_is_clamped() = runTest {
@@ -410,7 +411,7 @@ class HomeViewModelTest {
     @Test fun ranking_row_comes_from_the_for_you_response_without_a_request() = runTest {
         val sources = Sources(EntityStore()).apply { forYouRanking = listOf(tileWork(7), tileWork(8)) }
         val vm = homeViewModel(sources)
-        assertEquals(listOf(PreviewUi(7, "s0", false), PreviewUi(8, "s0", false)), vm.ranking.value)
+        assertEquals(listOf(PreviewUi(7, "s0", false, false), PreviewUi(8, "s0", false, false)), vm.ranking.value)
         assertEquals(1, sources.forYouCalls)
         assertEquals(emptyMap<RankingMode, Int>(), sources.rankingCalls)
     }

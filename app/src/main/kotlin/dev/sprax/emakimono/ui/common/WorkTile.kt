@@ -1,7 +1,9 @@
 package dev.sprax.emakimono.ui.common
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,20 +34,29 @@ fun WorkTile(tile: TileUi, onOpen: () -> Unit, onToggleLike: () -> Unit, modifie
             .background(EmakimonoColors.Bar),
     ) {
         TileImage(tile.id, tile.imageUrl, onOpen, Modifier.fillMaxSize())
-        tile.badge?.let { Badge(it, Modifier.align(Alignment.BottomStart)) }
+        Row(Modifier.align(Alignment.BottomStart).padding(6.dp), Arrangement.spacedBy(4.dp)) {
+            if (tile.animated) AnimatedMark()
+            tile.badge?.let { Badge(it) }
+        }
         HeartButton(tile.liked, onToggleLike, Modifier.align(Alignment.BottomEnd))
     }
 }
 
 @Composable
-private fun Badge(text: String, modifier: Modifier) {
+fun AnimatedMark(modifier: Modifier = Modifier) {
+    Box(modifier.size(20.dp).background(Color.Black.copy(alpha = 0.6f), CircleShape), contentAlignment = Alignment.Center) {
+        Icon(PlayIcon, "Animated", Modifier.size(14.dp), EmakimonoColors.Paper)
+    }
+}
+
+@Composable
+private fun Badge(text: String) {
     Text(
         text = text,
         color = EmakimonoColors.Paper,
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
-        modifier = modifier
-            .padding(6.dp)
+        modifier = Modifier
             .background(Color.Black.copy(alpha = 0.6f), CircleShape)
             .padding(horizontal = 8.dp, vertical = 2.dp),
     )
