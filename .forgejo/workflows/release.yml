@@ -41,15 +41,14 @@ jobs:
           ./gradlew :app:testDebugUnitTest :app:assembleRelease
           mkdir -p dist/release
           cp app/build/outputs/apk/release/app-release.apk "dist/release/Emakimono-$VERSION.apk"
-      - name: Take the release notes from the tag message
+      - name: Take the release notes from the body of the tag message
         run: |
           # checkout turns an annotated tag into a plain one
           git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
           : > notes.md
           if [ "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" = tag ]; then
-            git tag -l --format='%(contents:subject)%0a%0a%(contents:body)' "$GITHUB_REF_NAME" > notes.md
+            git tag -l --format='%(contents:body)' "$GITHUB_REF_NAME" > notes.md
           fi
-          if [ "$(cat notes.md)" = "$GITHUB_REF_NAME" ]; then : > notes.md; fi
       - uses: actions/forgejo-release@v2.13.4
         with:
           direction: upload
