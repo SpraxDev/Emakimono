@@ -104,7 +104,7 @@ class LocalSettingsTest {
     @Test fun defaults_when_nothing_is_stored() = runTest {
         val settings = settings()
         assertEquals(HomeStart.LastUsed, settings.homeStart.first())
-        assertEquals(FileNaming.ArtistIdTitle, settings.fileNaming.first())
+        assertEquals(FileNaming.IdTitle, settings.fileNaming.first())
         assertEquals(2, settings.parallelDownloads.first())
         assertEquals(CacheSize.Medium, settings.cacheSize.first())
         assertEquals(Preload.Always, settings.preload.first())
@@ -146,7 +146,7 @@ class LocalSettingsTest {
     }
 
     @Test fun the_values_read_at_start_are_the_stored_ones() = runTest {
-        assertEquals(StartSettings(2, FileNaming.ArtistIdTitle, CacheSize.Medium, emptySet(), emptySet()), settings().atStart())
+        assertEquals(StartSettings(2, FileNaming.IdTitle, CacheSize.Medium, emptySet(), emptySet()), settings().atStart())
         settings().setParallelDownloads(4)
         settings().setFileNaming(FileNaming.Id)
         settings().setCacheSize(CacheSize.Small)
@@ -191,7 +191,7 @@ class LocalSettingsTest {
             it[stringPreferencesKey("preload")] = "Bogus"
         }
         val settings = settings()
-        assertEquals(FileNaming.ArtistIdTitle, settings.fileNaming.first())
+        assertEquals(FileNaming.IdTitle, settings.fileNaming.first())
         assertEquals(HomeStart.LastUsed, settings.homeStart.first())
         assertEquals(CacheSize.Medium, settings.cacheSize.first())
         assertEquals(Preload.Always, settings.preload.first())

@@ -16,9 +16,9 @@ class FileNamesTest {
     private val png = "https://i.pximg.net/img-original/img/2026/01/01/00/00/00/1000_p0.png"
 
     @Test
-    fun the_choices_list_the_artist_folder_ones_first_each_group_id_first_then_title_first_then_id_only() {
+    fun the_choices_list_the_artist_folder_ones_last_each_group_id_first_then_title_first_then_id_only() {
         assertEquals(
-            listOf("Artist / 123_p0_Title", "Artist / Title_123_p0", "Artist / 123_p0", "123_p0_Title", "Title_123_p0", "123_p0"),
+            listOf("123_p0_Title", "Title_123_p0", "123_p0", "Artist / 123_p0_Title", "Artist / Title_123_p0", "Artist / 123_p0"),
             FileNaming.entries.map { it.label },
         )
     }
@@ -140,8 +140,8 @@ class FileNamesTest {
         val animation = "https://i.pximg.net/img-original/img/2026/01/01/00/00/00/123_ugoira0.jpg"
         assertEquals(
             listOf(
-                "Movies/Emakimono/Tea artist/", "Movies/Emakimono/Tea artist/", "Movies/Emakimono/Tea artist/",
                 "Movies/Emakimono/", "Movies/Emakimono/", "Movies/Emakimono/",
+                "Movies/Emakimono/Tea artist/", "Movies/Emakimono/Tea artist/", "Movies/Emakimono/Tea artist/",
             ),
             FileNaming.entries.map { saveFolder(it, "Tea artist", animation) },
         )

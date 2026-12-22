@@ -48,7 +48,7 @@ class LocalSettings(private val dataStore: DataStore<Preferences>) {
 
     val homeStart: Flow<HomeStart> = data.map { it.enum(homeStartKey, HomeStart.LastUsed) }
 
-    val fileNaming: Flow<FileNaming> = data.map { it.enum(fileNamingKey, FileNaming.ArtistIdTitle) }
+    val fileNaming: Flow<FileNaming> = data.map { it.enum(fileNamingKey, FileNaming.IdTitle) }
 
     val parallelDownloads: Flow<Int> = data.map { prefs ->
         prefs[parallelDownloadsKey]?.takeIf { it in 1..4 } ?: DEFAULT_PARALLEL_DOWNLOADS

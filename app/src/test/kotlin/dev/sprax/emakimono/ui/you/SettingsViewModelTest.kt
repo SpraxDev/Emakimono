@@ -44,7 +44,7 @@ class SettingsViewModelTest {
     @Test fun state_reflects_the_store() = runTest {
         val settings = LocalSettings(MemoryDataStore())
         val vm = viewModel(settings)
-        assertEquals(SettingsUi(HomeStart.LastUsed, FileNaming.ArtistIdTitle, 2, CacheSize.Medium, Preload.Always), vm.state.value)
+        assertEquals(SettingsUi(HomeStart.LastUsed, FileNaming.IdTitle, 2, CacheSize.Medium, Preload.Always), vm.state.value)
 
         settings.setHomeStart(HomeStart.Artists)
         settings.setFileNaming(FileNaming.Title)
@@ -60,7 +60,7 @@ class SettingsViewModelTest {
         assertNull(vm.state.value)
 
         gate.complete(Unit)
-        assertEquals(SettingsUi(HomeStart.LastUsed, FileNaming.ArtistIdTitle, 2, CacheSize.Medium, Preload.Always), vm.state.value)
+        assertEquals(SettingsUi(HomeStart.LastUsed, FileNaming.IdTitle, 2, CacheSize.Medium, Preload.Always), vm.state.value)
     }
 
     @Test fun a_choice_is_written_to_the_store() = runTest {

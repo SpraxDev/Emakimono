@@ -9,12 +9,12 @@ enum class HomeStart(val label: String) {
 }
 
 enum class FileNaming(val label: String) {
-    ArtistIdTitle("Artist / 123_p0_Title"),
-    ArtistTitle("Artist / Title_123_p0"),
-    ArtistId("Artist / 123_p0"),
     IdTitle("123_p0_Title"),
     Title("Title_123_p0"),
     Id("123_p0"),
+    ArtistIdTitle("Artist / 123_p0_Title"),
+    ArtistTitle("Artist / Title_123_p0"),
+    ArtistId("Artist / 123_p0"),
 }
 
 enum class CacheSize(val label: String, val bytes: Long) {
