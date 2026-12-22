@@ -53,7 +53,7 @@ jobs:
       - uses: actions/forgejo-release@v2.13.4
         with:
           direction: upload
-          title: Emakimono ${{ env.VERSION }}
+          title: ${{ github.ref_name }}
           prerelease: ${{ env.PRERELEASE }}
           release-dir: dist/release
           release-notes-file: notes.md
@@ -64,7 +64,7 @@ jobs:
           TOKEN: ${{ secrets.MIRROR_GITHUB_TOKEN }}
         run: |
           git push "https://x-access-token:$TOKEN@github.com/$REPO.git" "refs/tags/$GITHUB_REF_NAME"
-          jq -n --arg tag "$GITHUB_REF_NAME" --arg name "Emakimono $VERSION" --rawfile body notes.md --argjson pre "$PRERELEASE" \
+          jq -n --arg tag "$GITHUB_REF_NAME" --arg name "$GITHUB_REF_NAME" --rawfile body notes.md --argjson pre "$PRERELEASE" \
             '{tag_name: $tag, name: $name, body: $body, prerelease: $pre}' > release.json
           upload_url=$(curl -fsS -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
             -d @release.json "https://api.github.com/repos/$REPO/releases" | jq -r .upload_url)
