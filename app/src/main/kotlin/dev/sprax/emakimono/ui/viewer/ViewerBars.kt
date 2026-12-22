@@ -54,6 +54,7 @@ class WorkActions(
     val imageSize: Long?,
     val originalSize: Long?,
     val onMenuOpened: () -> Unit,
+    val downloadPageLabel: String,
     val onDownloadPage: () -> Unit,
     val onDownloadAll: (() -> Unit)?,
     val onOpenInBrowser: () -> Unit,
@@ -96,15 +97,21 @@ private fun MoreButton(actions: WorkActions) {
 
 @Composable
 fun WorkMenu(expanded: Boolean, onDismiss: () -> Unit, actions: WorkActions) {
-    if (expanded) LaunchedEffect(Unit) { actions.onMenuOpened() }
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = EmakimonoColors.Bar) {
         MenuItem("Share link", onDismiss, actions.onShareLink)
+        actions.onDownloadAll?.let { MenuItem("Download all images", onDismiss, it) }
+        MenuItem("Open in browser", onDismiss, actions.onOpenInBrowser)
+    }
+}
+
+@Composable
+fun ImageMenu(expanded: Boolean, onDismiss: () -> Unit, actions: WorkActions) {
+    if (expanded) LaunchedEffect(Unit) { actions.onMenuOpened() }
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = EmakimonoColors.Bar) {
         actions.onShareImage?.let { MenuItem(withSize("Share image", actions.imageSize), onDismiss, it) }
         actions.onShareOriginal?.let { MenuItem(withSize("Share original", actions.originalSize), onDismiss, it) }
         actions.onShareVideo?.let { MenuItem("Share video", onDismiss, it) }
-        MenuItem("Download this page", onDismiss, actions.onDownloadPage)
-        actions.onDownloadAll?.let { MenuItem("Download all pages", onDismiss, it) }
-        MenuItem("Open in browser", onDismiss, actions.onOpenInBrowser)
+        MenuItem(actions.downloadPageLabel, onDismiss, actions.onDownloadPage)
     }
 }
 

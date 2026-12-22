@@ -154,7 +154,7 @@ class DownloadQueueTest {
         assertEquals(listOf(url(1, 0) to 0L, url(1, 0) to 2_000L, url(1, 0) to 10_000L), fetcher.starts)
         val job = dao.jobs().single()
         assertEquals(JobState.Failed, job.job.state)
-        assertEquals("Page 1 of 2 timed out", job.job.error)
+        assertEquals("Image 1 of 2 timed out", job.job.error)
         assertEquals(listOf(PageState.Failed, PageState.Waiting), job.pages.map { it.state })
     }
 
@@ -180,7 +180,7 @@ class DownloadQueueTest {
         queue.enqueue(work(1, 3), ARTIST, listOf(0, 1, 2))
         queue.run()
         assertEquals(JobState.Failed, job(1).job.state)
-        assertEquals("Page 2 of 3 failed", job(1).job.error)
+        assertEquals("Image 2 of 3 failed", job(1).job.error)
         fetcher.calls.clear()
 
         queue.retry(1)
@@ -562,7 +562,7 @@ class DownloadQueueTest {
         queue.run()
 
         assertEquals(listOf(url(1, 0), url(1, 0), url(1, 0)), fetcher.calls.filter { it == url(1, 0) })
-        assertEquals("Couldn't save page 1 of 2", job(1).job.error)
+        assertEquals("Couldn't save image 1 of 2", job(1).job.error)
         assertEquals("Couldn't save the file", job(2).job.error)
         assertEquals(listOf(JobState.Failed, JobState.Failed), states())
     }
@@ -666,7 +666,7 @@ class DownloadQueueTest {
         queue.run()
 
         assertEquals(12, job(1).job.pageCount)
-        assertEquals("Page 8 of 12 timed out", job(1).job.error)
+        assertEquals("Image 8 of 12 timed out", job(1).job.error)
     }
 
     @Test
@@ -680,7 +680,7 @@ class DownloadQueueTest {
 
         queue.run()
 
-        assertEquals("Couldn't save page 8 of 12", job(1).job.error)
+        assertEquals("Couldn't save image 8 of 12", job(1).job.error)
     }
 
     @Test

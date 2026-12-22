@@ -104,7 +104,7 @@ private fun PageImage(
         )
         menuAt?.let { at ->
             Box(Modifier.offset { at.round() }.size(0.dp)) {
-                WorkMenu(expanded = true, onDismiss = { menuAt = null }, actions = callbacks.menu(index))
+                ImageMenu(expanded = true, onDismiss = { menuAt = null }, actions = callbacks.menu(index))
             }
         }
     }

@@ -78,13 +78,12 @@ fun DownloadButton(state: WorkDownload, pageCount: Int, actions: DownloadActions
         DropdownMenu(expanded = open, onDismissRequest = close, containerColor = EmakimonoColors.Bar) {
             when (val shown = stateAtOpen) {
                 WorkDownload.None -> {
-                    MenuItem("This page", close) { actions.onDownload(listOf(pageAtOpen)) }
-                    MenuItem("All $pageCount pages", close) { actions.onDownload(null) }
+                    MenuItem("This image", close) { actions.onDownload(listOf(pageAtOpen)) }
+                    MenuItem("All $pageCount images", close) { actions.onDownload(null) }
                 }
                 is WorkDownload.Active -> {
                     if (shown.failed) MenuItem("Retry", close) { actions.onDownload(null) }
                     MenuItem("Show in Downloads", close, actions.onShowInDownloads)
-                    MenuItem("Download again", close, actions.onDownloadAgain)
                 }
                 is WorkDownload.Saved -> {
                     MenuItem("Open saved file", close) { actions.onOpenSaved(shown.firstUri) }

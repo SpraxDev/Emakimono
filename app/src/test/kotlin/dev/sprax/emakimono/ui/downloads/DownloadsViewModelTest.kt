@@ -175,7 +175,7 @@ class DownloadsViewModelTest {
 
         val rows = viewModel.rows()
         assertEquals(
-            listOf("Waiting", "Page 3 of 12", "Page 6 of 12", "Downloading", "Paused", "Pixiv no longer has this work", "Saved", "Saved, 12 pages"),
+            listOf("Waiting", "Image 3 of 12", "Image 6 of 12", "Downloading", "Paused", "Pixiv no longer has this work", "Saved", "Saved, 12 images"),
             rows.map { it.line },
         )
         assertEquals(listOf(false, false, false, false, false, true, false, false), rows.map { it.failed })

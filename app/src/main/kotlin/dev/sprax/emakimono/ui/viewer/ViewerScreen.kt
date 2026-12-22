@@ -102,16 +102,19 @@ fun ViewerScreen(
     val browse = { url: String -> openInBrowser(context, url) { viewModel.showMessage("No app can open this link") } }
     val shownPages = remember { mutableStateMapOf<Long, Int>() }
     val askNotifications = rememberAskNotificationsOnce(settings)
-    val download = { work: ViewerWork, pages: List<Int>?, again: Boolean ->
+    val download = { work: ViewerWork, pages: List<Int>?, feedback: DownloadFeedback ->
         askNotifications()
-        viewModel.download(work.id, pages, again)
+        viewModel.download(work.id, pages, again = false, feedback)
     }
     val actionsOf = { work: ViewerWork, page: Int -> workActions(viewModel, work, page, sizes, share, browse, onOpenArtist, download) }
     val downloadActionsOf = { work: ViewerWork ->
         DownloadActions(
             shownPage = { shownPages[work.id] ?: 0 },
-            onDownload = { pages -> download(work, pages, false) },
-            onDownloadAgain = { download(work, null, true) },
+            onDownload = { pages -> download(work, pages, DownloadFeedback.Button) },
+            onDownloadAgain = {
+                askNotifications()
+                viewModel.download(work.id, null, again = true, DownloadFeedback.Button)
+            },
             onShowInDownloads = onOpenDownloads,
             onOpenSaved = { uri -> openSavedFile(context, uri) { viewModel.showMessage("No app can open this file") } },
             onCheckSaved = { viewModel.refreshSaved(work.id) },
@@ -198,7 +201,7 @@ private fun SwipedAlong(pagerState: PagerState, modifier: Modifier, content: @Co
 
 private fun ViewerWork.pageLabel(shown: Int): String? {
     if (pages.size <= 1) return null
-    return "Page ${shown + 1} of ${pages.size}"
+    return "Image ${shown + 1} of ${pages.size}"
 }
 
 enum class ShareKind { Link, Image, Original, Video }
@@ -211,7 +214,7 @@ internal fun workActions(
     share: (ViewerWork, page: Int, ShareKind) -> Unit,
     openInBrowser: (url: String) -> Unit,
     onOpenArtist: (userId: Long) -> Unit,
-    download: (ViewerWork, pages: List<Int>?, again: Boolean) -> Unit,
+    download: (ViewerWork, pages: List<Int>?, DownloadFeedback) -> Unit,
 ): WorkActions {
     val animated = work.type == WorkType.Ugoira
     return WorkActions(
@@ -225,8 +228,13 @@ internal fun workActions(
             val shown = work.pages.getOrNull(page)
             if (!animated && shown != null) viewModel.requestSizes(listOf(shown.viewerUrl, shown.originalUrl))
         },
-        onDownloadPage = { download(work, listOf(page), false) },
-        onDownloadAll = if (work.pages.size <= 1) null else ({ download(work, null, false) }),
+        downloadPageLabel = when {
+            animated -> "Download animation"
+            work.pages.size > 1 -> "Download this image"
+            else -> "Download image"
+        },
+        onDownloadPage = { download(work, listOf(page), DownloadFeedback.Message) },
+        onDownloadAll = if (work.pages.size <= 1) null else ({ download(work, null, DownloadFeedback.Message) }),
         onOpenInBrowser = { openInBrowser(artworkUrl(work.id)) },
         onToggleLike = { viewModel.toggleLike(work.id) },
         onLikePublicly = { viewModel.likePublicly(work.id) },

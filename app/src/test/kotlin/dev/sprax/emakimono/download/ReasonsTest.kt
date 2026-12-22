@@ -14,7 +14,7 @@ import retrofit2.Response
 class ReasonsTest {
     @Test
     fun a_timeout_names_the_page() =
-        assertEquals("Page 5 of 12 timed out", reason(SocketTimeoutException(), 5, 12))
+        assertEquals("Image 5 of 12 timed out", reason(SocketTimeoutException(), 5, 12))
 
     @Test
     fun a_timeout_of_a_single_page_job() =
@@ -38,7 +38,7 @@ class ReasonsTest {
 
     @Test
     fun a_failed_save_names_the_page() =
-        assertEquals("Couldn't save page 5 of 12", reason(SaveFailedException(IOException("disk full")), 5, 12))
+        assertEquals("Couldn't save image 5 of 12", reason(SaveFailedException(IOException("disk full")), 5, 12))
 
     @Test
     fun a_failed_save_of_a_single_page_job() =
@@ -46,7 +46,7 @@ class ReasonsTest {
 
     @Test
     fun anything_else_names_the_page() =
-        assertEquals("Page 5 of 12 failed", reason(IllegalStateException("odd"), 5, 12))
+        assertEquals("Image 5 of 12 failed", reason(IllegalStateException("odd"), 5, 12))
 
     @Test
     fun anything_else_of_a_single_page_job() =

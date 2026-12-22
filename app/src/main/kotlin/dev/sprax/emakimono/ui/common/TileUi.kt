@@ -22,6 +22,6 @@ private fun Work.aspectRatio(): Float =
 private fun Work.badge(): String? = when {
     type == WorkType.Ugoira -> "Animated"
     seriesId != null -> "Series"
-    pages.size > 1 -> "${pages.size} pages"
+    pages.size > 1 -> "${pages.size} images"
     else -> null
 }

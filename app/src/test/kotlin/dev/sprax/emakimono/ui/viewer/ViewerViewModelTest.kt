@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -364,23 +365,33 @@ class ViewerViewModelTest {
     @Test fun download_of_a_single_page_work_enqueues_page_0() = runTest {
         val downloads = FakeDownloads()
         val (vm, messages) = downloadFixture(paged(1, 1), downloads)
-        vm.download(1, null)
+        vm.download(1, null, again = false, DownloadFeedback.Message)
         assertEquals(listOf(FakeDownloads.Enqueued(1, "u10", listOf(0), again = false)), downloads.enqueued)
         assertEquals("Added to downloads", messages.events.first())
+    }
+
+    @Test fun a_download_from_the_button_shows_no_message() = runTest {
+        val downloads = FakeDownloads()
+        val (vm, messages) = downloadFixture(paged(1, 1), downloads)
+        vm.download(1, null, again = false, DownloadFeedback.Button)
+        vm.download(1, null, again = false, DownloadFeedback.Message)
+        assertEquals(2, downloads.enqueued.size)
+        assertEquals("Added to downloads", messages.events.first())
+        assertNull(withTimeoutOrNull(1_000) { messages.events.first() })
     }
 
     @Test fun download_all_enqueues_every_page() = runTest {
         val downloads = FakeDownloads()
         val (vm, _) = downloadFixture(paged(1, 3), downloads)
-        vm.download(1, null)
-        vm.download(1, listOf(2))
+        vm.download(1, null, again = false, DownloadFeedback.Message)
+        vm.download(1, listOf(2), again = false, DownloadFeedback.Message)
         assertEquals(listOf(listOf(0, 1, 2), listOf(2)), downloads.enqueued.map { it.pages })
     }
 
     @Test fun download_again_passes_again() = runTest {
         val downloads = FakeDownloads()
         val (vm, _) = downloadFixture(paged(1, 2), downloads)
-        vm.download(1, null, again = true)
+        vm.download(1, null, again = true, DownloadFeedback.Message)
         assertEquals(listOf(FakeDownloads.Enqueued(1, "u10", listOf(0, 1), again = true)), downloads.enqueued)
     }
 
@@ -391,12 +402,12 @@ class ViewerViewModelTest {
         }
         val (vm, messages) = downloadFixture(paged(1, 2), downloads)
         val state = observed(vm.downloadState(1))
-        vm.download(1, null)
+        vm.download(1, null, again = false, DownloadFeedback.Message)
         assertEquals("Already saved", messages.events.first())
         assertEquals(WorkDownload.Saved("content://media/1"), state.value)
 
         downloads.saved[1] = mapOf(0 to "content://media/1")
-        vm.download(1, null)
+        vm.download(1, null, again = false, DownloadFeedback.Message)
         assertEquals("Already in downloads", messages.events.first())
         assertEquals(WorkDownload.None, state.value)
     }
@@ -409,7 +420,7 @@ class ViewerViewModelTest {
     @Test fun downloading_an_animation_queues_one_page() = runTest {
         val downloads = FakeDownloads()
         val (vm, messages) = downloadFixture(animated(1), downloads)
-        vm.download(1, null)
+        vm.download(1, null, again = false, DownloadFeedback.Message)
         assertEquals(listOf(FakeDownloads.Enqueued(1, "u10", listOf(0), again = false)), downloads.enqueued)
         assertEquals("Added to downloads", messages.events.first())
     }

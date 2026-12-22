@@ -74,11 +74,11 @@ private fun JobWithPages.line(exports: Map<Long, ExportStep>): String = when (jo
     JobState.Downloading -> downloadingLine(exports[job.workId])
     JobState.Paused -> "Paused"
     JobState.Failed -> job.error ?: "Download failed"
-    JobState.Done -> job.note ?: if (pages.size > 1) "Saved, ${pages.size} pages" else "Saved"
+    JobState.Done -> job.note ?: if (pages.size > 1) "Saved, ${pages.size} images" else "Saved"
 }
 
 private fun JobWithPages.downloadingLine(step: ExportStep?): String = when {
-    job.pageCount > 1 -> "Page ${currentPage() + 1} of ${job.pageCount}"
+    job.pageCount > 1 -> "Image ${currentPage() + 1} of ${job.pageCount}"
     step is ExportStep.Fetching -> framesLine(step.done, step.total)
     step is ExportStep.Converting -> "Converting"
     else -> "Downloading"

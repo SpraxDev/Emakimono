@@ -246,7 +246,7 @@ class HomeViewModelTest {
     @Test fun badge_rules() = runTest {
         assertEquals("Animated", tileFor(tileWork(1).copy(type = WorkType.Ugoira)).badge)
         assertEquals("Series", tileFor(tileWork(1).copy(seriesId = 5)).badge)
-        assertEquals("4 pages", tileFor(tileWork(1, pages = 4)).badge)
+        assertEquals("4 images", tileFor(tileWork(1, pages = 4)).badge)
         assertNull(tileFor(tileWork(1)).badge)
         assertEquals("Animated", tileFor(tileWork(1).copy(type = WorkType.Ugoira, seriesId = 5)).badge)
     }

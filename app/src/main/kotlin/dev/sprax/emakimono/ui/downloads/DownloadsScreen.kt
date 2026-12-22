@@ -180,7 +180,7 @@ private fun DownloadsMenu(ui: DownloadsUi, viewModel: DownloadsViewModel) {
 @Composable
 private fun CancelAllQuestion(count: Int, onDismiss: () -> Unit, onCancelAll: () -> Unit) {
     Text(
-        text = "Cancel $count ${if (count == 1) "download" else "downloads"}? Saved pages are kept.",
+        text = "Cancel $count ${if (count == 1) "download" else "downloads"}? Saved files are kept.",
         color = EmakimonoColors.Dim,
         fontSize = 14.sp,
         modifier = Modifier.widthIn(max = 240.dp).padding(horizontal = 16.dp, vertical = 8.dp),

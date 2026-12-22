@@ -76,6 +76,9 @@ data class ViewerWork(
     val seriesTitle: String?,
 )
 
+// The download button shows the outcome itself.
+enum class DownloadFeedback { Button, Message }
+
 class ViewerViewModel(
     private val feed: Feed?,
     private val startWorkId: Long,
@@ -140,7 +143,7 @@ class ViewerViewModel(
         savedLookups[workId] = viewModelScope.launch { lookUpSaved(workId) }
     }
 
-    fun download(workId: Long, pages: List<Int>?, again: Boolean = false) {
+    fun download(workId: Long, pages: List<Int>?, again: Boolean, feedback: DownloadFeedback) {
         val work = store.works.value[workId] ?: return
         val requested = pages ?: work.pages.indices.toList()
         val artistName = store.users.value[work.userId]?.name.orEmpty()
@@ -148,7 +151,7 @@ class ViewerViewModel(
             val queued = enqueue(work, artistName, requested, again)
             savedLookups.remove(workId)?.cancel()
             val files = lookUpSaved(workId)
-            messages.show(
+            if (feedback == DownloadFeedback.Message) messages.show(
                 when {
                     queued > 0 -> "Added to downloads"
                     requested.all { it in files } -> "Already saved"
